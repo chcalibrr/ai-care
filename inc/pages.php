@@ -90,6 +90,15 @@ function aicc_pages() {
             'answer' => 'Monthly APCM revenue is roughly the number of enrolled patients at each level multiplied by that level\'s rate. Enter your Medicare panel below; the rates are editable so you can use your local figures.',
             'order' => 70, 'nav' => 'resources', 'blurb' => 'Estimate your monthly APCM revenue',
         ],
+        'apcm-software' => [
+            'title' => 'APCM Software',
+            'h1' => 'APCM software: what to look for before you choose',
+            'seo_title' => 'APCM Software: A Buyer\'s Checklist for Primary Care',
+            'desc' => 'What APCM software must do for G0556, G0557 and G0558: eligibility, consent, monthly outreach, 24/7 access, care plans, EHR write-back and a billing report.',
+            'label' => 'Buyer\'s guide',
+            'answer' => 'Good APCM software sorts your Medicare panel into G0556, G0557 and G0558, records consent, reaches every enrolled patient each month, gives 24/7 access, keeps the care plan current in your EHR and hands your practitioner a billing report by code. Judge the monthly outreach first, because that is where most programs stall.',
+            'order' => 75, 'nav' => 'resources', 'blurb' => 'A buyer\'s checklist for APCM tools',
+        ],
         'ai-care-coordinator-vs-hiring' => [
             'title' => 'AI Care Coordinator vs Hiring',
             'h1' => 'AI care coordinator vs hiring a care coordinator',
