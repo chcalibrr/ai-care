@@ -21,7 +21,7 @@
       <div style="margin-top:32px"><?php the_posts_pagination(['mid_size' => 1]); ?></div>
     <?php else: ?>
       <div class="grid-3">
-        <?php foreach (['apcm', 'chronic-care-management', 'transitional-care-management', 'remote-patient-monitoring', 'referral-follow-up', 'patient-care-coordination'] as $slug): $p = aicc_pages()[$slug]; ?>
+        <?php $aicc_g = array_keys(array_filter(aicc_pages(), function ($p) { return !empty($p['guide']); })); foreach (array_merge($aicc_g, ['apcm', 'apcm-software', 'chronic-care-management', 'transitional-care-management', 'remote-patient-monitoring', 'referral-follow-up', 'patient-care-coordination']) as $slug): $p = aicc_pages()[$slug]; ?>
           <a class="card" href="<?php echo esc_url(aicc_url($slug)); ?>"><span class="top"></span><h3 style="margin-top:14px"><?php echo esc_html($p['h1'] ?? $p['title']); ?></h3><p><?php echo esc_html($p['desc']); ?></p><span class="arrow">Read →</span></a>
         <?php endforeach; ?>
       </div>
