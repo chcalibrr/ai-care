@@ -101,7 +101,12 @@ add_action('wp_head', function () {
     echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"$title\">\n";
     if ($desc) echo "<meta name=\"twitter:description\" content=\"$desc\">\n";
     echo "<meta name=\"twitter:image\" content=\"$img\">\n";
-    echo '<link rel="icon" href="' . esc_url(get_template_directory_uri() . '/assets/img/favicon.svg') . '" type="image/svg+xml">' . "\n";
+    $ico = get_template_directory_uri() . '/assets/img/';
+    echo '<link rel="icon" href="' . esc_url(home_url('/favicon.ico')) . '" sizes="48x48">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($ico . 'favicon-96.png') . '" type="image/png" sizes="96x96">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($ico . 'favicon-192.png') . '" type="image/png" sizes="192x192">' . "\n";
+    echo '<link rel="icon" href="' . esc_url($ico . 'favicon.svg') . '" type="image/svg+xml">' . "\n";
+    echo '<link rel="apple-touch-icon" href="' . esc_url($ico . 'apple-touch-icon.png') . '">' . "\n";
     echo '<meta name="theme-color" content="#F8F8F5">' . "\n";
     aicc_schema();
 }, 1);
@@ -223,3 +228,14 @@ add_action('init', function () {
         exit;
     }
 }, 0);
+
+
+/** Serve the theme favicon at /favicon.ico (WordPress routes that request to do_favicon). */
+add_action('do_faviconico', function () {
+    $f = get_template_directory() . '/assets/img/favicon.ico';
+    if (!is_readable($f)) return;
+    header('Content-Type: image/x-icon');
+    header('Cache-Control: public, max-age=604800');
+    readfile($f);
+    exit;
+}, 1);
