@@ -52,8 +52,9 @@ function aicc_install() {
     aicc_install_posts();
     if (!empty($ids['privacy-policy'])) update_option('wp_page_for_privacy_policy', $ids['privacy-policy']);
 
+    update_option('blogname', AICC_NAME);
+    update_option('blogdescription', 'The AI care coordinator for primary care practices');
     if (!get_option('aicc_installed_ver')) {
-        update_option('blogname', AICC_NAME);
         update_option('blogdescription', 'An AI care coordinator for every patient');
         update_option('permalink_structure', '/%postname%/');
         update_option('default_comment_status', 'closed');

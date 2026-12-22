@@ -19,7 +19,7 @@ add_action('init', function () {
 
 /** One sentence used word for word everywhere (site, schema, llms.txt). */
 function aicc_one_liner() {
-    return 'AI Care Coordinator runs Advanced Primary Care Management (APCM) for primary care practices, fully automated: it finds eligible Medicare patients, enrolls them by phone with recorded consent, checks in every month, updates care plans, escalates red flags to clinicians and hands billing a monthly report for G0556, G0557 and G0558.';
+    return 'Orvec Health is the AI care coordinator for primary care practices. It runs Advanced Primary Care Management (APCM) fully automated: it finds eligible Medicare patients, enrolls them by phone with recorded consent, checks in every month, updates care plans, escalates red flags to clinicians and hands billing a monthly report for G0556, G0557 and G0558.';
 }
 
 function aicc_meta($key, $id = null) {

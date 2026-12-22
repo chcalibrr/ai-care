@@ -261,7 +261,7 @@ foreach (array_merge($m, $m) as $x) echo '<span>' . esc_html($x) . '</span>'; ?>
     </div>
     <div class="tablewrap reveal">
       <table class="compare">
-        <thead><tr><th></th><th>Hire care coordinators</th><th>Outsourced CCM service</th><th class="us">AI Care Coordinator</th></tr></thead>
+        <thead><tr><th></th><th>Hire care coordinators</th><th>Outsourced CCM service</th><th class="us">Orvec Health</th></tr></thead>
         <tbody>
           <tr><td>Patients reached each month</td><td>Limited by staff hours</td><td>Limited by their staff</td><td class="us">Every enrolled patient</td></tr>
           <tr><td>Hours</td><td>Office hours</td><td>Their schedule</td><td class="us">Any time, with escalation 24/7</td></tr>

@@ -3,7 +3,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><?php echo aicc_logo_svg(); ?><span><b>AI</b> Care Coordinator</span></a>
+        <a class="brand" href="<?php echo esc_url(home_url('/')); ?>"><?php echo aicc_logo_svg(); ?><span>Orvec <b>Health</b></span></a>
         <p style="margin-top:16px">More APCM revenue, fully automated. We enroll your eligible Medicare patients and check in with every one of them, every month.</p>
       </div>
       <div>

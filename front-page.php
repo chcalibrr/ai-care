@@ -247,7 +247,7 @@ foreach (array_merge($e, $e) as $x) echo '<img src="' . esc_url(get_theme_file_u
     </div>
     <div class="tablewrap reveal">
       <table class="compare">
-        <thead><tr><th></th><th>Hire care coordinators</th><th>Outsourced care management</th><th class="us">AI Care Coordinator</th></tr></thead>
+        <thead><tr><th></th><th>Hire care coordinators</th><th>Outsourced care management</th><th class="us">Orvec Health</th></tr></thead>
         <tbody>
           <tr><td>Patients reached each month</td><td>Limited by staff hours</td><td>Limited by their staff</td><td class="us">Every enrolled patient</td></tr>
           <tr><td>Hours</td><td>Office hours</td><td>Their schedule</td><td class="us">Any time, with escalation 24/7</td></tr>

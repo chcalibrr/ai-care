@@ -10,7 +10,7 @@
 <a class="sr-only" href="#main">Skip to content</a>
 <header class="site-header" data-header>
   <div class="wrap nav">
-    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(AICC_NAME); ?> home"><?php echo aicc_logo_svg(); ?><span><b>AI</b> Care Coordinator</span></a>
+    <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(AICC_NAME); ?> home"><?php echo aicc_logo_svg(); ?><span>Orvec <b>Health</b></span></a>
     <ul class="menu" data-menu>
       <li><a href="<?php echo esc_url(aicc_url('apcm')); ?>">APCM</a></li>
       <li class="has-sub"><a href="<?php echo esc_url(aicc_url('chronic-care-management')); ?>">Other programs</a>

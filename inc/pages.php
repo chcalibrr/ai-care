@@ -138,7 +138,7 @@ function aicc_pages() {
         'pricing' => [
             'title' => 'Pricing',
             'h1' => 'Simple pricing per enrolled patient',
-            'seo_title' => 'Pricing | AI Care Coordinator',
+            'seo_title' => 'Pricing | Orvec Health',
             'desc' => 'A flat monthly fee per enrolled patient. No percentage of your Medicare billing.',
             'label' => 'Pricing',
             'answer' => 'You pay a flat monthly fee for each enrolled patient the coordinator manages. We never take a percentage of what you bill Medicare.',
@@ -147,7 +147,7 @@ function aicc_pages() {
         'security' => [
             'title' => 'Security',
             'h1' => 'Security and compliance',
-            'seo_title' => 'Security, HIPAA and Compliance | AI Care Coordinator',
+            'seo_title' => 'Security, HIPAA and Compliance | Orvec Health',
             'desc' => 'How the AI care coordinator protects patient data: HIPAA compliant, SOC 2 Type II audited controls, a signed BAA before go-live, encryption and clinician-controlled escalation.',
             'label' => 'Security',
             'answer' => 'We are HIPAA compliant and our controls are SOC 2 Type II audited. Every practice signs a Business Associate Agreement with us before any patient data is shared, and your clinicians decide how and when the coordinator escalates.',
@@ -156,7 +156,7 @@ function aicc_pages() {
         'book-a-demo' => [
             'title' => 'Book a Demo',
             'h1' => 'Book a demo',
-            'seo_title' => 'Book a Demo | AI Care Coordinator',
+            'seo_title' => 'Book a Demo | Orvec Health',
             'desc' => 'Hear an APCM enrollment call with your own scenarios and get an estimate of what your practice could bill each month.',
             'label' => 'Demo',
             'order' => 110,
@@ -164,7 +164,7 @@ function aicc_pages() {
         'privacy-policy' => [
             'title' => 'Privacy Policy',
             'h1' => 'Privacy policy',
-            'seo_title' => 'Privacy Policy | AI Care Coordinator',
+            'seo_title' => 'Privacy Policy | Orvec Health',
             'desc' => 'How aicarecoordinator.com handles information submitted through this website.',
             'order' => 200, 'noindex' => true,
         ],
