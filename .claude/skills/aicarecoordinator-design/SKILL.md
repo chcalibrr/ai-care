@@ -56,7 +56,8 @@ All tokens are defined in `assets/css/site.css` under `:root`. Use the variables
 
 ## 4. How the theme is built
 
-- `front-page.php`: home page. `page.php`: every other page. `single.php` / `home.php`: guides (posts).
+- `front-page.php`: home page. `page.php`: every other page. `page-guides.php`: the Guides hub (lists pages with `'guide' => true`). `home.php` (/blog/) and `single.php`: the blog.
+- **Guides vs blog:** guides are evergreen reference pages in `inc/pages.php` (APCM codes, eligibility, program how-tos). Blog posts are dated and can go broader (wellness visits, no-shows, care gaps, rule changes). A blog post is an entry in `inc/posts.php` (title, seo_title, desc, label, answer, date in site time, never in the future or it installs as scheduled) plus `content/blog/{slug}.html` and `assets/img/og/{slug}.jpg`. The installer creates it as a post in category Blog. Posts keep the same components and end with FAQ and Sources.
 - `inc/pages.php`: **the page manifest**. Each page has `title`, `h1`, `seo_title`, `desc`, `label` (the pill above the H1), `answer` (the short direct answer under the H1, which AI search engines quote), `order`, `nav` and `blurb` (menu text). It also holds the home FAQ.
 - `content/{slug}.html`: page bodies (HTML only, with no `<html>`, `<head>` or inline `<style>`).
 - `inc/shortcodes.php`: call player, transcript and revenue calculator. `inc/forms.php`: demo form. `inc/seo.php`: titles, meta, schema, robots, `llms.txt`. `inc/tracking.php`: GA4 and LinkedIn tags (leave alone unless asked).
