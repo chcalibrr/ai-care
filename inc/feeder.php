@@ -76,6 +76,9 @@ function aicc_feeder_pages() {
  * content/feeder/news/{slug}.html or content/feeder/blog/{slug}.html. 'date' is the publish date (Y-m-d).
  * News: dated, factual updates (CMS rules, new codes, payment changes) with the source linked.
  * Blog: practical how-to articles for practices. Both stay neutral, like the guides (skill section 0).
+ * Press ('press/{slug}'): either another company's release, summarized in our own words with
+ * 'source' => ['name' => publisher, 'url' => original release, 'date' => Y-m-d] (never the full text), or an
+ * Orvec Health release in full with 'publisher' => 'Orvec Health'.
  * A section's hub page (/news/, /blog/) and its menu link appear once it has at least one article.
  */
 function aicc_feeder_articles() {
@@ -97,6 +100,14 @@ function aicc_feeder_sections() {
             'desc' => 'Medicare rule changes, new billing codes and payment updates that affect care management in primary care, explained with the source linked.',
             'label' => 'News',
             'order' => 160,
+        ],
+        'press' => [
+            'title' => 'Press',
+            'h1' => 'Press releases on AI care coordination and APCM',
+            'seo_title' => 'Press Releases: AI Care Coordination, APCM and Care Management | AI Care Coordinator',
+            'desc' => 'Announcements from companies working on care management for primary care, summarized with the original release linked, and press releases from Orvec Health.',
+            'label' => 'Press',
+            'order' => 165,
         ],
         'blog' => [
             'title' => 'Blog',

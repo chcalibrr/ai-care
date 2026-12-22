@@ -164,10 +164,10 @@ function aicc_schema() {
         if (!empty($fp['parent'])) {
             $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => aicc_feeder_sections()[$fp['parent']]['title'] ?? '', 'item' => aicc_url($fp['parent'])];
             $graph[] = [
-                '@type' => $fp['parent'] === 'news' ? 'NewsArticle' : 'Article', 'headline' => get_the_title(), 'datePublished' => get_the_date('c'), 'dateModified' => get_the_modified_date('c'),
+                '@type' => in_array($fp['parent'], ['news', 'press'], true) ? 'NewsArticle' : 'Article', 'headline' => get_the_title(), 'datePublished' => get_the_date('c'), 'dateModified' => get_the_modified_date('c'),
                 'author' => ['@id' => $home . '#org'], 'publisher' => ['@id' => $home . '#org'], 'mainEntityOfPage' => get_permalink(),
                 'image' => aicc_og_image(), 'description' => aicc_description(),
-            ];
+            ] + (!empty($fp['source']['url']) ? ['isBasedOn' => $fp['source']['url']] : []);
         }
         if (aicc_is_feeder() && get_page_uri($post->ID) === 'directory') {
             $items = [];

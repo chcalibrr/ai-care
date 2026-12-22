@@ -619,3 +619,4 @@ a.card:hover .arrow::before{transform:translateX(3px)}
 .art-list strong{display:block;font-weight:400;font-size:22px;letter-spacing:-.02em;line-height:1.25;margin-bottom:6px;transition:color .15s}
 .art-desc{display:block;color:var(--ink-2);font-size:15.5px}
 @media (max-width:560px){.dir,.art-list{padding-left:20px;padding-right:20px}.dir-sep{display:none}}
+.press-credit{font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:0 0 28px}
