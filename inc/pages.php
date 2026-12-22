@@ -154,6 +154,15 @@ function aicc_pages() {
             'answer' => 'We are HIPAA compliant and our controls are SOC 2 Type II audited. Every practice signs a Business Associate Agreement with us before any patient data is shared, and your clinicians decide how and when the coordinator escalates.',
             'order' => 100,
         ],
+        'free-claude-skills' => [
+            'title' => 'Free Claude Skills for APCM',
+            'h1' => 'Free Claude skills for APCM teams',
+            'seo_title' => 'Free Claude Skills for APCM Teams | Orvec Health',
+            'desc' => 'Three free Claude skills for primary care teams: sort your panel into APCM levels, script consent calls and write the monthly note.',
+            'label' => 'Free skill pack',
+            'answer' => 'A free pack of three Claude skills from Orvec Health for practices running Medicare APCM: a level sorter for G0556, G0557 and G0558, a consent call script writer, and a monthly note writer. Install them in Claude in two minutes.',
+            'order' => 105,
+        ],
         'book-a-demo' => [
             'title' => 'Book a Demo',
             'h1' => 'Book a demo',

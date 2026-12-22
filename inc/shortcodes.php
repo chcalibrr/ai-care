@@ -100,6 +100,7 @@ function aicc_cta_html($title = 'See it run with your patient list', $text = 'Bo
 add_shortcode('aicc_player', function () { return aicc_player_html(); });
 add_shortcode('aicc_calculator', function () { return aicc_calculator_html(); });
 add_shortcode('aicc_demo_form', function () { return '<div id="demo">' . aicc_demo_form_html() . '</div>'; });
+add_shortcode('aicc_giveaway_form', function ($a) { $a = shortcode_atts(['pack' => ''], $a); return '<div id="get">' . aicc_giveaway_form_html($a['pack']) . '</div>'; });
 add_shortcode('aicc_cta', function ($a) {
     $a = shortcode_atts(['title' => 'See it run with your patient list', 'text' => 'Book a 20-minute demo. We\'ll walk through a live check-in call and estimate what your practice could bill.'], $a);
     return aicc_cta_html($a['title'], $a['text']);

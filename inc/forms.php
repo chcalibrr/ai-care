@@ -76,3 +76,66 @@ function aicc_handle_demo() {
 }
 add_action('admin_post_nopriv_aicc_demo', 'aicc_handle_demo');
 add_action('admin_post_aicc_demo', 'aicc_handle_demo');
+
+/**
+ * Giveaway form (free Claude skill packs): name, work email, practice, role.
+ * Stored as a private Demo request post titled "Giveaway: ..." and emailed to the site admin,
+ * then the page shows the download link. Packs live in assets/downloads/{pack}.zip.
+ */
+function aicc_giveaway_form_html($pack) {
+    $pack = sanitize_file_name($pack);
+    $file = get_template_directory() . '/assets/downloads/' . $pack . '.zip';
+    if (!$pack || !file_exists($file)) return '';
+    $got = isset($_GET['got']) ? sanitize_key($_GET['got']) : '';
+    ob_start();
+    if ($got === '1') {
+        $url = get_template_directory_uri() . '/assets/downloads/' . $pack . '.zip';
+        echo '<div class="notice">Thanks. Your skill pack is ready.</div>';
+        echo '<p><a class="btn btn-primary" href="' . esc_url($url) . '" download>Download the skill pack (.zip) ' . aicc_icon('arrow') . '</a></p>';
+        return ob_get_clean();
+    }
+    if ($got === '0') echo '<div class="notice err">Something was missing. Please check the form and try again.</div>';
+    ?>
+    <form class="form" method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+      <input type="hidden" name="action" value="aicc_giveaway">
+      <input type="hidden" name="pack" value="<?php echo esc_attr($pack); ?>">
+      <?php wp_nonce_field('aicc_giveaway', 'aicc_nonce'); ?>
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="two">
+        <div><label for="g-name">Your name</label><input id="g-name" name="name" required autocomplete="name"></div>
+        <div><label for="g-email">Work email</label><input id="g-email" type="email" name="email" required autocomplete="email"></div>
+      </div>
+      <div class="two">
+        <div><label for="g-practice">Practice name</label><input id="g-practice" name="practice" required autocomplete="organization"></div>
+        <div><label for="g-role">Role</label>
+          <select id="g-role" name="role"><option>Physician / owner</option><option>Practice manager</option><option>Medical director</option><option>Care management lead</option><option>Billing / revenue cycle</option><option>Other</option></select></div>
+      </div>
+      <button class="btn btn-primary" type="submit">Get the free skill pack <?php echo aicc_icon('arrow'); ?></button>
+      <p class="note">Please don't include any patient information in this form.</p>
+    </form>
+    <?php
+    return ob_get_clean();
+}
+
+function aicc_handle_giveaway() {
+    $back = remove_query_arg('got', wp_get_referer() ?: home_url('/'));
+    if (!isset($_POST['aicc_nonce']) || !wp_verify_nonce($_POST['aicc_nonce'], 'aicc_giveaway') || !empty($_POST['website'])) {
+        wp_safe_redirect(add_query_arg('got', '0', $back)); exit;
+    }
+    $f = [];
+    foreach (['name', 'email', 'practice', 'role', 'pack'] as $k) {
+        $f[$k] = isset($_POST[$k]) ? sanitize_text_field(wp_unslash($_POST[$k])) : '';
+    }
+    $f['email'] = sanitize_email($f['email']);
+    if (!$f['name'] || !is_email($f['email']) || !$f['practice']) {
+        wp_safe_redirect(add_query_arg('got', '0', $back)); exit;
+    }
+    $body = '';
+    foreach ($f as $k => $v) $body .= ucfirst($k) . ': ' . $v . "\n";
+    $body .= 'Page: ' . esc_url_raw($back) . "\n";
+    wp_insert_post(['post_type' => 'aicc_lead', 'post_status' => 'private', 'post_title' => 'Giveaway: ' . $f['pack'] . ' — ' . $f['practice'] . ' — ' . $f['name'], 'post_content' => $body]);
+    wp_mail(get_option('admin_email'), 'New giveaway download: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>']);
+    wp_safe_redirect(add_query_arg('got', '1', $back) . '#get'); exit;
+}
+add_action('admin_post_nopriv_aicc_giveaway', 'aicc_handle_giveaway');
+add_action('admin_post_aicc_giveaway', 'aicc_handle_giveaway');
