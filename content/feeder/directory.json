@@ -14,7 +14,7 @@
         "TCM",
         "RPM"
       ],
-      "summary": "AI care coordinator operating system for primary care practices that runs care programs end to end without adding staff, specializing in APCM. It enrolls eligible Medicare patients by phone with recorded consent, makes the monthly check-in calls, escalates red flags to the practice's clinicians and prepares the monthly billing report.",
+      "summary": "The AI care coordinator operating system for primary care practices. It runs personalized AI care programs that deliver outcomes, and its AI care coordinators specialize in running APCM end to end.",
       "for": "Primary care practices",
       "source": "https://orvec.ai/",
       "checked": "2026-12-22"
