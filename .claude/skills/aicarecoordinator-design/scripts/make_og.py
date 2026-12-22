@@ -41,14 +41,14 @@ def main():
 .bg i{{flex:1;position:relative}}
 .bg i::after{{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.04) 7%,rgba(255,255,255,0) 30%,rgba(255,255,255,0) 82%,rgba(40,15,100,.05) 100%);border-left:1px solid rgba(255,255,255,.38)}}
 .bg i:first-child::after{{border-left:0}}
-.brand{{position:absolute;left:72px;top:62px;display:flex;align-items:center;gap:14px;font-size:25px;font-weight:500;letter-spacing:-.02em}}
-.brand img{{width:42px;height:42px}}
+.brand{{position:absolute;left:72px;top:62px;display:flex;align-items:center;gap:12px;font-size:25px;font-weight:500;letter-spacing:-.02em}}
+.brand img{{width:46px;height:46px}} .brand b{{font-weight:500;color:#6A3DE8}}
 h1{{position:absolute;left:72px;top:0;bottom:0;margin:auto 0;height:fit-content;width:560px;font-weight:400;font-size:52px;line-height:1.08;letter-spacing:-.035em}}
 .label{{position:absolute;left:72px;bottom:56px;font-size:18px;color:#45425E;border:1px solid #E4E3DD;border-radius:10px;padding:9px 14px;background:rgba(255,255,255,.6)}}
 .photo{{position:absolute;right:36px;top:36px;width:464px;height:558px;border-radius:24px;object-fit:cover;box-shadow:0 30px 80px rgba(40,15,110,.28)}}
 </style></head><body>
 <div class="bg"><i></i><i></i><i></i><i></i></div>
-<div class="brand"><img src="{logo}">AI Care Coordinator</div>
+<div class="brand"><img src="{logo}"><span>Orvec <b>Health</b></span></div>
 <h1>{html.escape(a.title)}</h1>{label}
 <img class="photo" src="{photo}">
 </body></html>"""

@@ -9,7 +9,8 @@ The site is a custom WordPress theme in the GitHub repo `chcalibrr/ai-care`. It 
 
 ## 1. Brand rules (never break these)
 
-- **Name:** "AI Care Coordinator". The logo is the purple icon in `assets/img/favicon.svg` next to the words "AI Care Coordinator", with no background tile behind the icon.
+- **Name:** "Orvec Health", tagline "the AI care coordinator for primary care practices" (Chaim, 22 Dec 2026). The logo is the purple heart mark in `assets/img/favicon.svg` (the old diamond-and-line mark turned 45° into a heart: 12 rounded diamonds on a lattice joined by diagonal lines) next to "Orvec **Health**" (Health in brand purple), with no background tile. Source and generator: `aicc_logo_svg()` / `aicc_mark_svg()` in functions.php.
+- **Never write "AI care coordinator" on its own.** Always pair it with the brand: "Orvec Health is…", "the Orvec Health AI care coordinator", "an AI care coordinator like Orvec Health". Answer engines can't cite a generic term (Chaim, 22 Dec 2026).
 - **No Cevro or ChatForm anywhere** on the site: not in copy, alt text, file names, meta tags, schema, comments or social images.
 - **Who reads it:** MDs, nurse practitioners, PAs and primary care practice managers in the US. Write for a busy practice manager, not for an investor or an engineer.
 - **Positioning:** the home page is about APCM (Advanced Primary Care Management). Other programs (CCM, TCM, RPM, referral follow-up) live on their own pages.

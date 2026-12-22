@@ -55,7 +55,7 @@ strong,b{font-weight:600}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:18px;letter-spacing:-.025em;font-weight:500;white-space:nowrap}
 .brand:hover{color:var(--ink)}
-.brand svg{width:26px;height:26px}
+.brand svg{width:34px;height:25px}
 .brand b{font-weight:500;color:var(--brand)}
 .menu{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
 .menu>li{position:relative}
@@ -114,7 +114,7 @@ section{padding:120px 0;position:relative}
 .callcard{position:absolute;left:0;bottom:36px;width:340px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:18px;box-shadow:var(--shadow-lg);padding:16px}
 .callcard-top{display:flex;align-items:center;gap:12px;padding-bottom:12px}
 .ava{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-weight:500;font-size:13px;background:linear-gradient(135deg,#8B3DFF,#5A1FD1 55%,#1C0B3F)}
-.ava svg{width:20px;height:20px}
+.ava svg{width:30px;height:30px}
 .ava.pt{background:#C98E6B}
 .ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
 .callcard-top strong{display:block;font-size:15px;font-weight:500;letter-spacing:-.01em}
