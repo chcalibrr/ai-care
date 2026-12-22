@@ -156,12 +156,12 @@ function aicc_pages() {
             'order' => 100,
         ],
         'free-claude-skills' => [
-            'title' => 'Free Claude Skills for APCM',
-            'h1' => 'Free Claude skills for APCM teams',
-            'seo_title' => 'Free Claude Skills for APCM Teams | Orvec Health',
-            'desc' => 'Three free Claude skills for primary care teams: sort your panel into APCM levels, script consent calls and write the monthly note.',
+            'title' => 'Free Claude Skills for Primary Care Practices',
+            'h1' => 'Free Claude skills to grow your practice',
+            'seo_title' => 'Free Claude Skills for Medical Practices | Orvec Health',
+            'desc' => 'Three free Claude skills for primary care practices: HIPAA-safe review replies, local marketing and a staff hiring kit. No patient data needed.',
             'label' => 'Free skill pack',
-            'answer' => 'A free pack of three Claude skills from Orvec Health for practices running Medicare APCM: a level sorter for G0556, G0557 and G0558, a consent call script writer, and a monthly note writer. Install them in Claude in two minutes.',
+            'answer' => 'A free pack of three Claude skills from Orvec Health for primary care practice owners and managers: HIPAA-safe replies to online reviews, a local marketing calendar with Google Business Profile posts and patient emails, and a hiring kit for medical assistants, front desk and nurses. None of them needs patient data.',
             'order' => 105,
         ],
         'book-a-demo' => [
