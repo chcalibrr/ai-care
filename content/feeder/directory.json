@@ -53,6 +53,22 @@
       "checked": "2026-12-22"
     },
     {
+      "name": "CoachCare",
+      "url": "https://www.coachcare.com/",
+      "types": [
+        "software",
+        "team"
+      ],
+      "programs": [
+        "CCM",
+        "RPM"
+      ],
+      "summary": "Remote care management that pairs connected devices with dedicated U.S.-based care managers who support patients between visits.",
+      "for": "Physician groups and health systems",
+      "source": "https://www.coachcare.com/",
+      "checked": "2026-12-22"
+    },
+    {
       "name": "HealthArc",
       "url": "https://www.healtharc.io/",
       "types": [

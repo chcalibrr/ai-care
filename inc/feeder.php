@@ -92,6 +92,26 @@ function aicc_feeder_articles() {
             'answer' => 'CMS released the CY 2027 Physician Fee Schedule final rule on November 4, 2026, effective January 1, 2027. The conversion factor drops to $32.6286 (-2.31%) for most clinicians, G2211 becomes modifier B1, and RPM and RTM now need an initiating visit. The CMS fact sheet lists no changes to APCM, CCM, PCM or TCM requirements.',
             'date' => '2026-12-22',
         ],
+        'press/coachcare-joins-cms-access-model' => [
+            'title' => 'CoachCare joins the CMS ACCESS Model',
+            'h1' => 'CoachCare joins the CMS ACCESS Model for chronic care between visits',
+            'seo_title' => 'CoachCare Joins CMS ACCESS Model: Press Summary',
+            'desc' => 'CoachCare announced approval to join the CMS ACCESS Model for chronic care. What was announced, who it covers and how practices bill, with the original release linked.',
+            'label' => 'Press summary',
+            'answer' => 'CoachCare, a remote care management company, announced on December 7, 2026 that it joined the CMS ACCESS Model, a 10-year voluntary model that pays for chronic care outcomes. It says practices bill CMS for care coordination and CoachCare does not bill them.',
+            'date' => '2026-12-22',
+            'source' => ['name' => 'EIN Presswire', 'url' => 'https://www.einnews.com/pr_news/961021591/coachcare-joins-cms-access-model-giving-physicians-a-new-way-to-extend-ongoing-chronic-care-to-more-medicare-patients', 'date' => '2026-12-07'],
+        ],
+        'press/harmonycares-clinical-intelligence-ai-documentation' => [
+            'title' => 'HarmonyCares adds clinical intelligence and AI documentation',
+            'h1' => 'HarmonyCares adds a clinical intelligence tool and AI documentation for in-home primary care',
+            'seo_title' => 'HarmonyCares AI Documentation and Beacon: Press Summary',
+            'desc' => 'HarmonyCares announced Beacon, a pre-visit clinical intelligence platform, and AI visit documentation for 250+ in-home primary care providers. Summary with the original release linked.',
+            'label' => 'Press summary',
+            'answer' => 'HarmonyCares, an in-home primary care provider, announced on December 8, 2026 two tools for its 250+ providers: Beacon, a pre-visit patient history platform, and Marvix AI, an ambient documentation tool. It reports a 13% cut in documentation time for some providers.',
+            'date' => '2026-12-22',
+            'source' => ['name' => 'PR Newswire', 'url' => 'https://finance.yahoo.com/healthcare/articles/harmonycares-medical-group-advances-value-140000695.html', 'date' => '2026-12-08'],
+        ],
     ];
 }
 
