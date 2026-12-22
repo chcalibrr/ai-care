@@ -21,7 +21,7 @@ $arts = aicc_feeder_articles_in($sec);
     <?php foreach ($arts as $key => $a): ?>
       <li>
         <a href="<?php echo esc_url(aicc_url($key)); ?>">
-          <span class="art-meta"><?php echo esc_html(($a['label'] ?? get_the_title()) . ' · ' . wp_date('M j, Y', strtotime($a['date'] ?? 'now'))); ?></span>
+          <span class="art-meta"><?php echo esc_html(($a['label'] ?? get_the_title()) . ' · ' . wp_date('M j, Y', strtotime(($a['date'] ?? gmdate('Y-m-d')) . ' 12:00:00 UTC'))); ?></span>
           <strong><?php echo esc_html($a['h1'] ?? $a['title']); ?></strong>
           <?php if (!empty($a['desc'])): ?><span class="art-desc"><?php echo esc_html($a['desc']); ?></span><?php endif; ?>
         </a>

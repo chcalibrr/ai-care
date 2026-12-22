@@ -48,7 +48,7 @@ $programs = array_values(array_filter($order, function ($p) use ($programs) { re
         <?php if ($progs): ?><span class="dir-progs"><?php foreach ($progs as $pg): ?><b><?php echo esc_html($pg); ?></b><?php endforeach; ?></span><?php endif; ?>
         <?php if (!empty($v['for'])): ?><span>For <?php echo esc_html(lcfirst($v['for'])); ?></span><?php endif; ?>
         <span><?php echo esc_html($host); ?></span>
-        <?php if (!empty($v['checked'])): ?><span>Checked <?php echo esc_html(wp_date('M j, Y', strtotime($v['checked']))); ?></span><?php endif; ?>
+        <?php if (!empty($v['checked'])): ?><span>Checked <?php echo esc_html(wp_date('M j, Y', strtotime($v['checked'] . ' 12:00:00 UTC'))); ?></span><?php endif; ?>
       </div>
     </li>
     <?php endforeach; ?>
