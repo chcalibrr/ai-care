@@ -13,7 +13,7 @@ The theme works out which site it is from the install's home URL (`aicc_is_feede
 
 1. Edit files here and bump `Version:` in `style.css`.
 2. Push to `main`.
-3. Both sites install the new version from GitHub push webhooks (repo Settings > Webhooks). To force it right away, call a site's Git Updater webhook:
+3. Each site installs the new version through its own Git Updater webhook. Call both (orvec.ai and aicarecoordinator.com); WordPress also auto-updates the theme on both sites when Git Updater sees a new version, but that can take hours:
    `https://SITE/wp-json/git-updater/v1/update/?key=KEY&theme=ai-care&committish=COMMIT_SHA&override=1`
    Each site has its own key.
    Use the full commit SHA: `branch=main` can install a stale copy because GitHub caches the branch zip for a few minutes.
