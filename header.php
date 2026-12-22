@@ -27,6 +27,7 @@
             <li><a href="<?php echo esc_url(aicc_url($slug)); ?>"><strong><?php echo esc_html($p['title']); ?></strong><span><?php echo esc_html($p['blurb']); ?></span></a></li>
           <?php endforeach; ?>
           <li><a href="<?php echo esc_url(aicc_url('guides')); ?>"><strong>Guides</strong><span>APCM billing, eligibility and consent</span></a></li>
+          <li><a href="<?php echo esc_url(aicc_url('blog')); ?>"><strong>Blog</strong><span>Outreach, wellness visits and follow-up</span></a></li>
         </ul>
       </li>
       <li><a href="<?php echo esc_url(aicc_url('pricing')); ?>">Pricing</a></li>

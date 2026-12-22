@@ -48,7 +48,8 @@ function aicc_install() {
         update_option('show_on_front', 'page');
         update_option('page_on_front', $ids['home']);
     }
-    if (!empty($ids['guides'])) update_option('page_for_posts', $ids['guides']);
+    if (!empty($ids['blog'])) update_option('page_for_posts', $ids['blog']);
+    aicc_install_posts();
     if (!empty($ids['privacy-policy'])) update_option('wp_page_for_privacy_policy', $ids['privacy-policy']);
 
     if (!get_option('aicc_installed_ver')) {
@@ -69,6 +70,43 @@ function aicc_install() {
     }
     flush_rewrite_rules();
     update_option('aicc_installed_ver', AICC_VER);
+}
+
+/** Blog posts from inc/posts.php and content/blog/{slug}.html, same no-overwrite-if-edited rule as pages. */
+function aicc_install_posts() {
+    $cat = get_category(1);
+    if ($cat && in_array($cat->slug, ['uncategorized', 'guide'], true)) wp_update_term(1, 'category', ['name' => 'Blog', 'slug' => 'blog']);
+    update_option('default_category', 1);
+    if (!function_exists('aicc_posts')) return;
+    $dir = get_template_directory() . '/content/blog/';
+    foreach (aicc_posts() as $slug => $p) {
+        $file = $dir . $slug . '.html';
+        if (!file_exists($file)) continue;
+        $content = file_get_contents($file);
+        $existing = get_page_by_path($slug, OBJECT, 'post');
+        if ($existing) {
+            $id = $existing->ID;
+            $last = get_post_meta($id, '_aicc_hash', true);
+            if ($last && $last === md5($existing->post_content) && md5($content) !== $last) {
+                wp_update_post(['ID' => $id, 'post_content' => $content, 'post_title' => $p['title']]);
+                update_post_meta($id, '_aicc_hash', md5($content));
+            }
+        } else {
+            $date = $p['date'] ?? current_time('mysql');
+            $id = wp_insert_post([
+                'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $p['title'],
+                'post_content' => $content, 'post_date' => $date, 'post_date_gmt' => get_gmt_from_date($date),
+                'post_category' => [1], 'comment_status' => 'closed', 'ping_status' => 'closed',
+            ]);
+            if (!$id || is_wp_error($id)) continue;
+            update_post_meta($id, '_aicc_hash', md5($content));
+        }
+        foreach (['seo_title' => 'aicc_title', 'desc' => 'aicc_desc', 'h1' => 'aicc_h1', 'label' => 'aicc_label', 'answer' => 'aicc_answer'] as $k => $meta) {
+            if (empty($p[$k])) continue;
+            $cur = get_post_meta($id, $meta, true); $src = get_post_meta($id, '_src_' . $meta, true);
+            if (!$cur || $src === $cur) { update_post_meta($id, $meta, $p[$k]); update_post_meta($id, '_src_' . $meta, $p[$k]); }
+        }
+    }
 }
 
 add_action('after_switch_theme', 'aicc_install');

@@ -1,8 +1,8 @@
 <?php get_header(); while (have_posts()): the_post(); $answer = aicc_meta('aicc_answer', get_the_ID()); ?>
 <section class="page-hero dotted">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <a href="<?php echo esc_url(aicc_url('guides')); ?>">Guides</a></nav>
-    <span class="label">Guide · <?php echo esc_html(get_the_date('F j, Y')); ?></span>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <a href="<?php echo esc_url(aicc_url('blog')); ?>">Blog</a></nav>
+    <span class="label"><?php $l = aicc_meta('aicc_label', get_the_ID()); echo esc_html(($l ?: 'Blog') . ' · ' . get_the_date('F j, Y')); ?></span>
     <h1><?php echo esc_html(aicc_meta('aicc_h1', get_the_ID()) ?: get_the_title()); ?></h1>
     <?php if ($answer): ?><div class="answer"><?php echo esc_html($answer); ?></div><?php endif; ?>
   </div>

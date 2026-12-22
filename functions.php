@@ -9,6 +9,7 @@ define('AICC_VER', wp_get_theme(get_template())->get('Version') ?: '1.3.5');
 define('AICC_NAME', 'AI Care Coordinator');
 
 require_once get_template_directory() . '/inc/pages.php';
+require_once get_template_directory() . '/inc/posts.php';
 require_once get_template_directory() . '/inc/seo.php';
 require_once get_template_directory() . '/inc/forms.php';
 require_once get_template_directory() . '/inc/shortcodes.php';
@@ -58,7 +59,7 @@ add_action('init', function () {
     remove_filter('the_excerpt', 'wpautop');
 });
 add_filter('the_content', function ($c) {
-    if (is_singular('post')) return wpautop($c);
+    if (is_singular('post') && strpos($c, '<p') === false) return wpautop($c);
     return $c;
 }, 9);
 

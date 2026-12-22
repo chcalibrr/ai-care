@@ -183,5 +183,13 @@ function aicc_pages() {
             'label' => 'Guides',
             'order' => 120,
         ],
+        'blog' => [
+            'title' => 'Blog',
+            'h1' => 'The AI Care Coordinator blog',
+            'seo_title' => 'Blog: Primary Care Outreach, Medicare Programs and Follow-up',
+            'desc' => 'Notes for primary care practices on patient outreach, wellness visits, no-shows, Medicare care programs and the calls that happen between visits.',
+            'label' => 'Blog',
+            'order' => 125,
+        ],
     ];
 }

@@ -69,7 +69,7 @@ function aicc_og_image() {
         if ($custom) return $custom;
         if (has_post_thumbnail()) return get_the_post_thumbnail_url(null, 'full');
     }
-    $slug = is_home() ? 'guides' : aicc_page_slug();
+    $slug = is_home() ? 'blog' : aicc_page_slug();
     if ($slug && file_exists("$base/assets/img/og/$slug.jpg")) return "$uri/assets/img/og/$slug.jpg";
     return "$uri/assets/img/og/home.jpg";
 }
@@ -154,7 +154,7 @@ function aicc_schema() {
         if ($faqs) $graph[] = ['@type' => 'FAQPage', 'mainEntity' => $faqs];
         $crumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home]];
         if (is_singular('post')) {
-            $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Guides', 'item' => get_permalink((int) get_option('page_for_posts'))];
+            $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => get_permalink((int) get_option('page_for_posts'))];
             $graph[] = [
                 '@type' => 'Article', 'headline' => get_the_title(), 'datePublished' => get_the_date('c'), 'dateModified' => get_the_modified_date('c'),
                 'author' => ['@id' => $home . '#org'], 'publisher' => ['@id' => $home . '#org'], 'mainEntityOfPage' => get_permalink(),
@@ -199,7 +199,7 @@ add_action('template_redirect', function () {
     echo '# ' . AICC_NAME . "\n\n> " . aicc_one_liner() . "\n\n";
     echo "## Product pages\n\n";
     foreach (aicc_pages() as $slug => $p) {
-        if (!empty($p['noindex']) || in_array($slug, ['home', 'guides'], true)) continue;
+        if (!empty($p['noindex']) || in_array($slug, ['home', 'guides', 'blog'], true)) continue;
         $page = get_page_by_path($slug);
         if (!$page) continue;
         $d = get_post_meta($page->ID, 'aicc_desc', true) ?: ($p['desc'] ?? '');
@@ -207,7 +207,7 @@ add_action('template_redirect', function () {
     }
     $posts = get_posts(['numberposts' => 50, 'post_status' => 'publish']);
     if ($posts) {
-        echo "\n## Guides\n\n";
+        echo "\n## Blog\n\n";
         foreach ($posts as $p) {
             $d = get_post_meta($p->ID, 'aicc_desc', true) ?: wp_trim_words(wp_strip_all_tags($p->post_content), 25, '…');
             echo '- [' . get_the_title($p) . '](' . get_permalink($p) . '): ' . $d . "\n";

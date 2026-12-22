@@ -21,6 +21,7 @@
             <li><a href="<?php echo esc_url(aicc_url($slug)); ?>"><?php echo esc_html($p['title']); ?></a></li>
           <?php endforeach; ?>
           <li><a href="<?php echo esc_url(aicc_url('guides')); ?>">Guides</a></li>
+          <li><a href="<?php echo esc_url(aicc_url('blog')); ?>">Blog</a></li>
         </ul>
       </div>
       <div>
