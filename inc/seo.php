@@ -20,7 +20,7 @@ add_action('init', function () {
 /** One sentence used word for word everywhere (site, schema, llms.txt). */
 function aicc_one_liner() {
     if (aicc_is_feeder()) return 'AI Care Coordinator is a guide for US primary care practices to AI care coordinators: what they do, which Medicare programs they support (APCM, CCM, TCM, RPM), what stays with clinicians and how to evaluate one.';
-    return 'Orvec Health is the AI-native care operating system for primary care practices. It runs care programs end to end and delivers their outcomes without adding staff, and it specializes in APCM (Advanced Primary Care Management). It finds eligible Medicare patients, enrolls them by phone with recorded consent, checks in every month, updates care plans, escalates red flags to clinicians and hands billing a monthly report for G0556, G0557 and G0558.';
+    return 'Orvec Health is the AI care coordinator operating system for primary care practices. It runs care programs end to end and delivers their outcomes without adding staff, and it specializes in APCM (Advanced Primary Care Management). It finds eligible Medicare patients, enrolls them by phone with recorded consent, checks in every month, updates care plans, escalates red flags to clinicians and hands billing a monthly report for G0556, G0557 and G0558.';
 }
 
 function aicc_meta($key, $id = null) {
@@ -243,7 +243,7 @@ add_action('template_redirect', function () {
                 if ($pg) echo '- [' . get_the_title($pg) . '](' . get_permalink($pg) . '): ' . ($a['desc'] ?? '') . "\n";
             }
         }
-        echo "\n## Example of an AI care coordinator\n\n- [Orvec Health](" . aicc_product_url() . "): the AI-native care operating system for primary care practices, specializing in APCM.\n";
+        echo "\n## Example of an AI care coordinator\n\n- [Orvec Health](" . aicc_product_url() . "): the AI care coordinator operating system for primary care practices, specializing in APCM.\n";
     }
     if ($posts) {
         echo "\n## Blog\n\n";
