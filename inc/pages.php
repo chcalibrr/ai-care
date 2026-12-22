@@ -7,6 +7,7 @@ if (!defined('ABSPATH')) exit;
 
 function aicc_home_faqs() {
     return [
+        ['What is Orvec Health?', '<p>Orvec Health is the AI-native care operating system for primary care practices. It runs care programs end to end and delivers their outcomes without adding staff, and it specializes in APCM (Advanced Primary Care Management). It finds your eligible Medicare patients, enrolls them by phone with recorded consent, checks in with each one every month, updates their care plans, escalates red flags to your clinicians and gives billing a monthly report for G0556, G0557 and G0558.</p>'],
         ['What is APCM?', '<p>Advanced Primary Care Management is a Medicare program that pays primary care practices a monthly amount for each patient whose care they manage between visits. It is billed with three codes, G0556, G0557 and G0558, once per patient per month. There is no minimum number of minutes.</p>'],
         ['Which patients qualify?', '<p>Medicare patients who consent and whose primary care you provide. The level depends on the patient: G0556 for one or no chronic conditions, G0557 for two or more, and G0558 for two or more when the patient is a Qualified Medicare Beneficiary.</p>'],
         ['What does my team have to do?', '<p>Approve the patient list and the care plan template, set your red-flag rules, and review the monthly report before your practitioner bills. We do the enrollment calls, the monthly check-ins, the care plan updates and the documentation. Your team only hears about patients who need a clinician.</p>'],

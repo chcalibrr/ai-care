@@ -7,6 +7,7 @@ $ph = function ($n) { return get_theme_file_uri('assets/img/photos/' . $n . '.we
   <div class="fl-ribs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <div class="wrap hero-grid">
     <div class="reveal">
+      <span class="label hero-kicker">The AI-native care operating system for primary care</span>
       <h1>Get paid for the care between visits</h1>
       <p class="lead">Medicare pays your practice every month for each patient you look after between visits. We make every call, so you collect that money for your whole panel without adding staff.</p>
       <div class="hero-ctas">
