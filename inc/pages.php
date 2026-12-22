@@ -32,7 +32,7 @@ function aicc_pages() {
         'apcm' => [
             'title' => 'APCM',
             'h1' => 'Run APCM for every eligible patient, without new hires',
-            'seo_title' => 'APCM with the Orvec Health AI Care Coordinator (G0556-G0558)',
+            'seo_title' => 'Advanced Primary Care Management (APCM): Orvec Health AI Care Coordinator',
             'desc' => 'Launch Advanced Primary Care Management with an AI care coordinator like Orvec Health: eligibility, consent, monthly touchpoints and billing reports for G0556, G0557 and G0558.',
             'label' => 'Advanced Primary Care Management',
             'answer' => 'Yes, a practice can run APCM with an AI care coordinator like Orvec Health. APCM is billed once per patient per month with no time minimum. The AI handles outreach, check-ins and documentation under your clinical team\'s general supervision, and your practitioner bills.',
@@ -104,7 +104,7 @@ function aicc_pages() {
         'patient-care-coordination' => [
             'title' => 'Patient Care Coordination',
             'h1' => 'Patient care coordination for primary care practices',
-            'seo_title' => 'Patient Care Coordination: What It Is and How Practices Get Paid',
+            'seo_title' => 'What Does a Patient Care Coordinator Do? How Practices Get Paid',
             'desc' => 'What patient care coordination is, which Medicare programs pay primary care practices for it (APCM, CCM, TCM) and how an AI care coordinator like Orvec Health scales it.',
             'label' => 'Care coordination',
             'answer' => 'Patient care coordination means organizing a patient\'s care and sharing information across everyone involved in it. Medicare pays primary care practices for it through programs like APCM, CCM and TCM, and an AI care coordinator like Orvec Health can do the routine outreach for every patient.',
