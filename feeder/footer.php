@@ -31,6 +31,10 @@ if (!defined('ABSPATH')) exit;
       <div>
         <h4>Site</h4>
         <ul>
+          <li><a href="<?php echo esc_url(aicc_url('directory')); ?>">Directory</a></li>
+          <?php foreach (aicc_feeder_sections() as $sec => $hub): if (!aicc_feeder_articles_in($sec)) continue; ?>
+          <li><a href="<?php echo esc_url(aicc_url($sec)); ?>"><?php echo esc_html($hub['title']); ?></a></li>
+          <?php endforeach; ?>
           <li><a href="<?php echo esc_url(aicc_url('privacy-policy')); ?>">Privacy policy</a></li>
         </ul>
       </div>

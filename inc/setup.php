@@ -24,11 +24,20 @@ function aicc_install() {
                 update_post_meta($id, '_aicc_hash', md5($content));
             }
         } else {
-            $id = wp_insert_post([
-                'post_type' => 'page', 'post_status' => 'publish', 'post_name' => $slug,
+            // Nested pages ('news/{slug}') go under their parent, which the manifest lists first.
+            $parent = !empty($p['parent']) ? ($ids[$p['parent']] ?? 0) : 0;
+            if (!empty($p['parent']) && !$parent) continue;
+            $args = [
+                'post_type' => 'page', 'post_status' => 'publish', 'post_name' => basename($slug), 'post_parent' => $parent,
                 'post_title' => $p['title'], 'post_content' => $content, 'menu_order' => $p['order'] ?? 0,
                 'comment_status' => 'closed', 'ping_status' => 'closed',
-            ]);
+            ];
+            if (!empty($p['date'])) {
+                $d = $p['date'] . (strlen($p['date']) === 10 ? ' 09:00:00' : '');
+                if (strtotime($d) > current_time('timestamp')) $d = current_time('mysql');
+                $args['post_date'] = $d; $args['post_date_gmt'] = get_gmt_from_date($d);
+            }
+            $id = wp_insert_post($args);
             update_post_meta($id, '_aicc_hash', md5($content));
         }
         if (!$id || is_wp_error($id)) continue;
@@ -48,7 +57,9 @@ function aicc_install() {
         update_option('show_on_front', 'page');
         update_option('page_on_front', $ids['home']);
     }
-    if (!empty($ids['blog'])) update_option('page_for_posts', $ids['blog']);
+    // On the feeder /blog/ is a plain page (its own articles), never the WordPress posts index.
+    if (aicc_is_feeder()) update_option('page_for_posts', 0);
+    elseif (!empty($ids['blog'])) update_option('page_for_posts', $ids['blog']);
     if (!aicc_is_feeder()) aicc_install_posts();
     if (!empty($ids['privacy-policy'])) update_option('wp_page_for_privacy_policy', $ids['privacy-policy']);
 

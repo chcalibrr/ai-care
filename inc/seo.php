@@ -160,6 +160,22 @@ function aicc_schema() {
         $faqs = aicc_extract_faqs($content);
         if ($faqs) $graph[] = ['@type' => 'FAQPage', 'mainEntity' => $faqs];
         $crumbs = [['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => $home]];
+        $fp = aicc_is_feeder() && is_page() ? (aicc_feeder_pages()[get_page_uri($post->ID)] ?? []) : [];
+        if (!empty($fp['parent'])) {
+            $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => aicc_feeder_sections()[$fp['parent']]['title'] ?? '', 'item' => aicc_url($fp['parent'])];
+            $graph[] = [
+                '@type' => $fp['parent'] === 'news' ? 'NewsArticle' : 'Article', 'headline' => get_the_title(), 'datePublished' => get_the_date('c'), 'dateModified' => get_the_modified_date('c'),
+                'author' => ['@id' => $home . '#org'], 'publisher' => ['@id' => $home . '#org'], 'mainEntityOfPage' => get_permalink(),
+                'image' => aicc_og_image(), 'description' => aicc_description(),
+            ];
+        }
+        if (aicc_is_feeder() && get_page_uri($post->ID) === 'directory') {
+            $items = [];
+            foreach (aicc_feeder_vendors() as $i => $v) {
+                $items[] = ['@type' => 'ListItem', 'position' => $i + 1, 'item' => ['@type' => 'Organization', 'name' => $v['name'], 'url' => $v['url'], 'description' => $v['summary'] ?? '']];
+            }
+            if ($items) $graph[] = ['@type' => 'ItemList', 'name' => get_the_title(), 'itemListElement' => $items];
+        }
         if (is_singular('post')) {
             $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => get_permalink((int) get_option('page_for_posts'))];
             $graph[] = [
@@ -208,13 +224,27 @@ add_action('template_redirect', function () {
     if (!aicc_is_feeder() || $aicc_has) echo aicc_is_feeder() ? "## Guides\n\n" : "## Product pages\n\n";
     foreach (aicc_pages() as $slug => $p) {
         if (!empty($p['noindex']) || in_array($slug, ['home', 'guides', 'blog'], true)) continue;
+        if (aicc_is_feeder() && empty($p['guide'])) continue; // directory and articles are listed below
         $page = get_page_by_path($slug);
         if (!$page) continue;
         $d = get_post_meta($page->ID, 'aicc_desc', true) ?: ($p['desc'] ?? '');
         echo '- [' . get_the_title($page) . '](' . get_permalink($page) . '): ' . $d . "\n";
     }
     $posts = aicc_is_feeder() ? [] : get_posts(['numberposts' => 50, 'post_status' => 'publish']);
-    if (aicc_is_feeder()) echo "\n## Example of an AI care coordinator\n\n- [Orvec Health](" . aicc_product_url() . "): the AI care coordinator for primary care practices.\n";
+    if (aicc_is_feeder()) {
+        $dir = get_page_by_path('directory');
+        if ($dir) echo "\n## Directory\n\n- [" . get_the_title($dir) . '](' . get_permalink($dir) . '): ' . (get_post_meta($dir->ID, 'aicc_desc', true)) . "\n";
+        foreach (aicc_feeder_sections() as $sec => $hub) {
+            $arts = aicc_feeder_articles_in($sec);
+            if (!$arts) continue;
+            echo "\n## " . $hub['title'] . "\n\n";
+            foreach ($arts as $key => $a) {
+                $pg = get_page_by_path($key);
+                if ($pg) echo '- [' . get_the_title($pg) . '](' . get_permalink($pg) . '): ' . ($a['desc'] ?? '') . "\n";
+            }
+        }
+        echo "\n## Example of an AI care coordinator\n\n- [Orvec Health](" . aicc_product_url() . "): the AI care coordinator for primary care practices.\n";
+    }
     if ($posts) {
         echo "\n## Blog\n\n";
         foreach ($posts as $p) {

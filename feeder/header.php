@@ -27,7 +27,10 @@ if (!defined('ABSPATH')) exit;
         </ul>
       </li>
       <?php endif; ?>
-      <li><a href="<?php echo esc_url(home_url('/#faq')); ?>">FAQ</a></li>
+      <li><a href="<?php echo esc_url(aicc_url('directory')); ?>">Directory</a></li>
+      <?php foreach (aicc_feeder_sections() as $sec => $hub): if (!aicc_feeder_articles_in($sec)) continue; ?>
+      <li><a href="<?php echo esc_url(aicc_url($sec)); ?>"><?php echo esc_html($hub['title']); ?></a></li>
+      <?php endforeach; ?>
     </ul>
     <div class="nav-cta">
       <a class="btn btn-ghost" href="<?php echo esc_url(aicc_product_url()); ?>">See an example</a>

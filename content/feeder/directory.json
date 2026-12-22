@@ -1,0 +1,96 @@
+{
+  "_about": "Vendors on aicarecoordinator.com/directory/. One object per vendor. types: ai (AI makes the patient calls), software (your own staff uses it), team (an outsourced care team does the work). programs: only the ones the vendor names on its own site (APCM, CCM, PCM, TCM, RPM, RTM, BHI, AWV). summary: one neutral line in our own words. source: the page the facts came from. checked: when they were last checked (Y-m-d). featured: Orvec Health only.",
+  "vendors": [
+    {
+      "name": "Orvec Health",
+      "url": "https://orvec.ai/",
+      "featured": true,
+      "types": ["ai"],
+      "programs": ["APCM", "CCM", "TCM", "RPM"],
+      "summary": "AI care coordinator for primary care practices. It finds eligible Medicare patients, enrolls them by phone with recorded consent, makes the monthly check-in calls, escalates red flags to the practice's clinicians and prepares the monthly APCM billing report.",
+      "for": "Primary care practices",
+      "source": "https://orvec.ai/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Cadence",
+      "url": "https://cadence.care/",
+      "types": ["software", "team"],
+      "programs": ["RPM"],
+      "summary": "Remote patient care for chronic conditions: its own physician-led clinical team works with patients between visits, supported by its software.",
+      "for": "Health systems and practices",
+      "source": "https://cadence.care/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "ChartSpan",
+      "url": "https://www.chartspan.com/",
+      "types": ["software", "team"],
+      "programs": ["APCM", "CCM", "AWV", "RPM"],
+      "summary": "Managed care management services with its own staff handling patient enrollment and calls, plus software for annual wellness visits.",
+      "for": "Primary care practices",
+      "source": "https://www.chartspan.com/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "HealthArc",
+      "url": "https://www.healtharc.io/",
+      "types": ["software", "team"],
+      "programs": ["APCM", "CCM", "PCM", "TCM", "RPM", "RTM", "BHI"],
+      "summary": "Care management and remote monitoring platform with connected devices and AI features, with optional managed clinical teams.",
+      "for": "Practices and provider groups",
+      "source": "https://www.healtharc.io/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Hippocratic AI",
+      "url": "https://www.hippocraticai.com/",
+      "types": ["ai"],
+      "programs": [],
+      "summary": "Generative AI agents for patient outreach, such as chronic care, readmission prevention and patients lost to follow-up. Sold to health systems, payers and pharma rather than individual practices.",
+      "for": "Health systems, payers and pharma",
+      "source": "https://www.hippocraticai.com/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Prevounce",
+      "url": "https://prevounce.com/",
+      "types": ["software", "team"],
+      "programs": ["APCM", "CCM", "RPM", "AWV"],
+      "summary": "Remote care software with cellular-connected devices, plus care managers who can enroll and engage patients on the practice's behalf.",
+      "for": "Primary care practices",
+      "source": "https://prevounce.com/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Signallamp Health",
+      "url": "https://www.signallamphealth.com/",
+      "types": ["team"],
+      "programs": ["CCM", "TCM", "RPM"],
+      "summary": "Outsourced care management: its own home-based nurses work inside the practice's EHR.",
+      "for": "Practices and health systems",
+      "source": "https://www.signallamphealth.com/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "ThoroughCare",
+      "url": "https://www.thoroughcare.net/",
+      "types": ["software"],
+      "programs": ["APCM", "CCM", "TCM", "RPM", "BHI", "AWV"],
+      "summary": "Care coordination software with AI features for the practice's own care team, plus advisory help with program design, training and compliance.",
+      "for": "Practices and health systems",
+      "source": "https://www.thoroughcare.net/",
+      "checked": "2026-12-22"
+    },
+    {
+      "name": "Tile Health",
+      "url": "https://www.tilehealthcare.com/",
+      "types": ["ai"],
+      "programs": ["APCM", "CCM"],
+      "summary": "APCM and CCM platform for independent primary care practices that uses voice AI agents for enrollment, check-ins, documentation and billing reports.",
+      "for": "Independent primary care practices",
+      "source": "https://www.tilehealthcare.com/",
+      "checked": "2026-12-22"
+    }
+  ]
+}

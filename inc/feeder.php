@@ -52,6 +52,15 @@ function aicc_feeder_pages() {
             'desc' => 'What an AI care coordinator does for a primary care practice, which Medicare programs it supports (APCM, CCM, TCM, RPM), what stays with your clinicians and how to evaluate one.',
             'order' => 0,
         ],
+        'directory' => [
+            'title' => 'Directory',
+            'h1' => 'AI care coordinator and care management vendors',
+            'seo_title' => 'AI Care Coordinator Directory: APCM, CCM and RPM Vendors for Primary Care',
+            'desc' => 'Vendors that run care management for primary care practices: AI care coordinators, care management software and outsourced care teams, with the Medicare programs each one names.',
+            'label' => 'Directory',
+            'answer' => 'Care management vendors fall into three groups: AI care coordinators that make the patient calls themselves, software your own staff uses, and outsourced nurse teams that work in your EHR. Most name the Medicare programs they support (APCM, CCM, TCM, RPM) on their own sites; the list below shows which.',
+            'order' => 150, 'section' => 'directory',
+        ],
         'privacy-policy' => [
             'title' => 'Privacy Policy',
             'h1' => 'Privacy policy',
@@ -59,8 +68,99 @@ function aicc_feeder_pages() {
             'desc' => 'How this website handles information.',
             'order' => 200, 'noindex' => true,
         ],
+    ] + aicc_feeder_section_pages();
+}
+
+/**
+ * Feeder news and blog. One entry per article, keyed 'news/{slug}' or 'blog/{slug}', body in
+ * content/feeder/news/{slug}.html or content/feeder/blog/{slug}.html. 'date' is the publish date (Y-m-d).
+ * News: dated, factual updates (CMS rules, new codes, payment changes) with the source linked.
+ * Blog: practical how-to articles for practices. Both stay neutral, like the guides (skill section 0).
+ * A section's hub page (/news/, /blog/) and its menu link appear once it has at least one article.
+ */
+function aicc_feeder_articles() {
+    return [
+        // 'news/cy-2027-physician-fee-schedule-apcm' => [
+        //     'title' => '...', 'h1' => '...', 'seo_title' => '...', 'desc' => '...',
+        //     'label' => 'Medicare rules', 'answer' => '...', 'date' => '2026-12-22',
+        // ],
     ];
 }
+
+/** The two article sections on the feeder. */
+function aicc_feeder_sections() {
+    return [
+        'news' => [
+            'title' => 'News',
+            'h1' => 'Care management news for primary care practices',
+            'seo_title' => 'APCM, CCM and Care Management News for Primary Care | AI Care Coordinator',
+            'desc' => 'Medicare rule changes, new billing codes and payment updates that affect care management in primary care, explained with the source linked.',
+            'label' => 'News',
+            'order' => 160,
+        ],
+        'blog' => [
+            'title' => 'Blog',
+            'h1' => 'Running care management in a primary care practice',
+            'seo_title' => 'Care Management Blog for Primary Care Practices | AI Care Coordinator',
+            'desc' => 'Practical articles for primary care practices on running APCM, CCM, TCM and RPM programs, patient outreach and the work between visits.',
+            'label' => 'Blog',
+            'order' => 170,
+        ],
+    ];
+}
+
+/** Articles of one section, newest first. */
+function aicc_feeder_articles_in($section) {
+    $out = array_filter(aicc_feeder_articles(), function ($a, $key) use ($section) {
+        return strpos($key, $section . '/') === 0;
+    }, ARRAY_FILTER_USE_BOTH);
+    uasort($out, function ($a, $b) { return strcmp($b['date'] ?? '', $a['date'] ?? ''); });
+    return $out;
+}
+
+/** Hub pages for sections that have articles, then the articles (parents first, so the installer can nest them). */
+function aicc_feeder_section_pages() {
+    $pages = [];
+    foreach (aicc_feeder_sections() as $sec => $hub) {
+        $arts = aicc_feeder_articles_in($sec);
+        if (!$arts) continue;
+        $pages[$sec] = $hub + ['section' => $sec];
+        foreach ($arts as $key => $a) {
+            $pages[$key] = $a + ['parent' => $sec, 'section' => $sec, 'order' => 300];
+        }
+    }
+    return $pages;
+}
+
+/**
+ * Vendors for /directory/, from content/feeder/directory.json. Orvec Health ("featured": true) is always
+ * first, with a quiet "Featured" tag; everyone else follows A to Z. No scores, ranks or "best" claims,
+ * and the site never calls itself independent or unbiased.
+ */
+function aicc_feeder_vendors() {
+    $f = get_template_directory() . '/content/feeder/directory.json';
+    $data = is_readable($f) ? json_decode(file_get_contents($f), true) : null;
+    $list = is_array($data['vendors'] ?? null) ? $data['vendors'] : [];
+    usort($list, function ($a, $b) {
+        $fa = !empty($a['featured']); $fb = !empty($b['featured']);
+        if ($fa !== $fb) return $fa ? -1 : 1;
+        return strcasecmp($a['name'] ?? '', $b['name'] ?? '');
+    });
+    return $list;
+}
+
+/** Which feeder template renders a page: directory hub, section hub, article, or the normal page. */
+add_filter('template_include', function ($t) {
+    if (!aicc_is_feeder() || !is_page() || is_front_page()) return $t;
+    $uri = get_page_uri(get_queried_object_id());
+    $p = aicc_feeder_pages()[$uri] ?? null;
+    if (!$p || empty($p['section'])) return $t;
+    if ($uri === 'directory') $file = 'feeder/directory.php';
+    elseif (!empty($p['parent'])) $file = 'feeder/article.php';
+    else $file = 'feeder/section.php';
+    $path = get_template_directory() . '/' . $file;
+    return file_exists($path) ? $path : $t;
+}, 20);
 
 /** Home page FAQ on the feeder (also used for FAQPage schema). */
 function aicc_feeder_faqs() {
@@ -83,8 +183,8 @@ add_action('template_redirect', function () {
     } elseif (is_singular('post')) {
         $to = AICC_PRODUCT_URL . $path;
     } elseif (is_singular('page') && !is_front_page()) {
-        $slug = get_post_field('post_name', get_queried_object_id());
-        if (!array_key_exists($slug, aicc_feeder_pages())) $to = AICC_PRODUCT_URL . $path;
+        $uri = get_page_uri(get_queried_object_id());
+        if (!array_key_exists($uri, aicc_feeder_pages())) $to = AICC_PRODUCT_URL . $path;
     } elseif (is_category() || is_author() || is_date()) {
         $to = AICC_PRODUCT_URL . '/blog/';
     }
@@ -104,8 +204,13 @@ add_filter('wp_sitemaps_add_provider', function ($provider, $name) {
 }, 20, 2);
 add_filter('wp_sitemaps_posts_query_args', function ($args, $type) {
     if (aicc_is_feeder() && $type === 'page') {
-        $slugs = array_keys(array_filter(aicc_feeder_pages(), function ($p) { return empty($p['noindex']); }));
-        $args['post_name__in'] = array_values($slugs);
+        $ids = [];
+        foreach (aicc_feeder_pages() as $uri => $p) {
+            if (!empty($p['noindex'])) continue;
+            $pg = get_page_by_path($uri === 'home' ? 'home' : $uri);
+            if ($pg && $pg->post_status === 'publish') $ids[] = $pg->ID;
+        }
+        $args['post__in'] = $ids ?: [0];
     }
     return $args;
 }, 20, 2);
