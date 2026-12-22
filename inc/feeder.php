@@ -83,10 +83,15 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
-        // 'news/cy-2027-physician-fee-schedule-apcm' => [
-        //     'title' => '...', 'h1' => '...', 'seo_title' => '...', 'desc' => '...',
-        //     'label' => 'Medicare rules', 'answer' => '...', 'date' => '2026-12-22',
-        // ],
+        'news/cy-2027-physician-fee-schedule-final-rule' => [
+            'title' => 'CY 2027 Physician Fee Schedule final rule and care management',
+            'h1' => 'CY 2027 Physician Fee Schedule final rule: what changes for APCM, CCM and RPM',
+            'seo_title' => '2027 Physician Fee Schedule Final Rule: APCM, CCM and RPM',
+            'desc' => 'The CY 2027 Physician Fee Schedule final rule (effective Jan 1, 2027): lower conversion factor, G2211 to modifier B1/B2, new RPM rules, APCM and CCM.',
+            'label' => 'Medicare rules',
+            'answer' => 'CMS released the CY 2027 Physician Fee Schedule final rule on November 4, 2026, effective January 1, 2027. The conversion factor drops to $32.6286 (-2.31%) for most clinicians, G2211 becomes modifier B1, and RPM and RTM now need an initiating visit. The CMS fact sheet lists no changes to APCM, CCM, PCM or TCM requirements.',
+            'date' => '2026-12-22',
+        ],
     ];
 }
 
