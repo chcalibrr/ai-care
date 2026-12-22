@@ -20,6 +20,7 @@ function aicc_home_faqs() {
 }
 
 function aicc_pages() {
+    if (aicc_is_feeder()) return aicc_feeder_pages();
     return [
         'home' => [
             'title' => 'Home',
@@ -165,7 +166,7 @@ function aicc_pages() {
             'title' => 'Privacy Policy',
             'h1' => 'Privacy policy',
             'seo_title' => 'Privacy Policy | Orvec Health',
-            'desc' => 'How aicarecoordinator.com handles information submitted through this website.',
+            'desc' => 'How this website handles information submitted through it.',
             'order' => 200, 'noindex' => true,
         ],
         'coordinator' => [

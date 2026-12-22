@@ -6,7 +6,7 @@
 if (!defined('ABSPATH')) exit;
 
 function aicc_install() {
-    $dir = get_template_directory() . '/content/';
+    $dir = get_template_directory() . (aicc_is_feeder() ? '/content/feeder/' : '/content/');
     $ids = [];
     foreach (aicc_pages() as $slug => $p) {
         $file = $dir . $slug . '.html';
@@ -49,13 +49,12 @@ function aicc_install() {
         update_option('page_on_front', $ids['home']);
     }
     if (!empty($ids['blog'])) update_option('page_for_posts', $ids['blog']);
-    aicc_install_posts();
+    if (!aicc_is_feeder()) aicc_install_posts();
     if (!empty($ids['privacy-policy'])) update_option('wp_page_for_privacy_policy', $ids['privacy-policy']);
 
     update_option('blogname', AICC_NAME);
-    update_option('blogdescription', 'The AI care coordinator for primary care practices');
+    update_option('blogdescription', aicc_is_feeder() ? 'Guides to AI care coordinators for primary care practices' : 'The AI care coordinator for primary care practices');
     if (!get_option('aicc_installed_ver')) {
-        update_option('blogdescription', 'An AI care coordinator for every patient');
         update_option('permalink_structure', '/%postname%/');
         update_option('default_comment_status', 'closed');
         update_option('default_ping_status', 'closed');

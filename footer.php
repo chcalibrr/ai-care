@@ -1,3 +1,4 @@
+<?php if (aicc_is_feeder()) { get_template_part('feeder/footer'); return; } ?>
 </main>
 <footer class="site-footer">
   <div class="wrap">

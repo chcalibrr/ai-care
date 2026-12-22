@@ -7,6 +7,28 @@ description: Style guide and working rules for aicarecoordinator.com (the AI Car
 
 The site is a custom WordPress theme in the GitHub repo `chcalibrr/ai-care`. It runs on SiteGround. Anything you change on the site goes through this repo. Read this whole file before your first edit in a run.
 
+## 0. Two sites, one theme (since 22 Dec 2026)
+
+The same theme runs two WordPress installs on SiteGround. It works out which one it is from the install's home URL (`aicc_is_feeder()` in `inc/feeder.php`).
+
+| | **orvec.ai** (product site) | **aicarecoordinator.com** (feeder) |
+|---|---|---|
+| Job | Sell Orvec Health: get practices to book a demo | Rank and get cited for the generic questions ("what is an AI care coordinator", "APCM eligibility") and send readers to orvec.ai |
+| Brand | Orvec Health, purple heart mark, sections 1–6 below | "AI Care Coordinator", green plus mark (`assets/img/feeder/`), green accent (`.site-feeder` in site.css) |
+| Voice | "We", the product, demo CTAs | Neutral reference guide. No "we", no demo buttons, forms or prices. Orvec Health appears as a named example with a plain link, at most once or twice per page |
+| Content | Home, programs, pricing, security, demo, product-led guides, the blog | Long neutral guides only |
+| Manifest | `aicc_pages()` in `inc/pages.php`, bodies in `content/*.html` | `aicc_feeder_pages()` in `inc/feeder.php`, bodies in `content/feeder/*.html` (home body: `content/feeder/home.html`, layout in `feeder/front-page.php`) |
+| Templates | `header.php`, `footer.php`, `front-page.php` | `feeder/header.php`, `feeder/footer.php`, `feeder/front-page.php` |
+| Social images | `assets/img/og/{slug}.jpg`, `make_og.py` default | `assets/img/og/feeder/{slug}.jpg`, `make_og.py --site feeder` |
+
+Rules:
+- **Never publish the same page on both sites.** A topic lives on one site only. If a feeder guide and a product page cover the same thing, the feeder one is neutral and general, the product one is about how Orvec Health does it, and they link to each other.
+- The "always pair 'AI care coordinator' with Orvec Health" rule in section 1 is for orvec.ai only. On the feeder, "AI care coordinator" is the generic term the page is about.
+- Feeder pages must not claim to be independent or unbiased, and must not rank vendors with Orvec Health first. Explain, compare criteria, and mention Orvec Health as one example.
+- Old URLs: every page, post and the blog index that still sits in the aicarecoordinator.com database redirects (301) to the same path on orvec.ai, unless its slug is in `aicc_feeder_pages()`. So don't reuse an old product slug for a new feeder guide unless you mean to take that URL back for the feeder.
+- Adding a feeder guide: add an entry with `'guide' => true` (plus `title`, `h1`, `seo_title`, `desc`, `label`, `answer`, `blurb`, `order`) to `aicc_feeder_pages()`, write `content/feeder/{slug}.html` with the components in section 5 (FAQ and Sources included), make `assets/img/og/feeder/{slug}.jpg`. It shows up in the feeder menu, footer, home page list, sitemap and llms.txt by itself.
+- Both sites get every push. Check both after a deploy: orvec.ai for product changes, aicarecoordinator.com for feeder changes, and that nothing on one site changed by accident.
+
 ## 1. Brand rules (never break these)
 
 - **Name:** "Orvec Health", tagline "the AI care coordinator for primary care practices" (Chaim, 22 Dec 2026). The logo is the purple heart mark in `assets/img/favicon.svg` (the old diamond-and-line mark turned 45° into a heart: 12 rounded diamonds on a lattice joined by diagonal lines) next to "Orvec **Health**" (Health in brand purple), with no background tile. Source and generator: `aicc_logo_svg()` / `aicc_mark_svg()` in functions.php.
@@ -116,7 +138,7 @@ Open the result and look at it before committing. Pick a photo that isn't alread
 1. Work on `main` in a fresh clone of `chcalibrr/ai-care`. Bump `Version:` in `style.css` (patch for copy, minor for new pages or sections).
 2. Check locally: `php -l` on every PHP file you touched, valid HTML in `content/`, no Cevro or ChatForm (`grep -ril "cevro\|chatform" --exclude-dir=.git --exclude-dir=.claude .` must print nothing), and no new font families. The `.mono` class is fine, since it's mapped to Geist.
 3. Commit with a plain message saying what changed, then push.
-4. Deploy through the Git Updater webhook using the **full commit SHA**: `https://aicarecoordinator.com/wp-json/git-updater/v1/update/?key=$AICC_GU_KEY&theme=ai-care&committish=<SHA>&override=1`. The key is a secret on the server. Never print it, post it or commit it; this repo is public.
+4. Deploy. Both sites have a GitHub push webhook, so a push to `main` installs the new version on orvec.ai and aicarecoordinator.com by itself within a minute or two. To force a site right away, call its Git Updater webhook with the **full commit SHA**: `https://<site>/wp-json/git-updater/v1/update/?key=<that site's key>&theme=ai-care&committish=<SHA>&override=1` (aicarecoordinator.com: `$AICC_GU_KEY`). Keys are secrets on the servers. Never print, post or commit them; this repo is public.
 5. Purge the SiteGround cache (WordPress admin bar > Purge SG Cache), or add `?nc=<random>` when checking.
 6. **Check live:** the page loads (200), the H1 and copy are what you wrote, `og:image` points at the new image and the image loads, and the page is listed in `/wp-sitemap.xml` (noindex pages are kept out on purpose). Take a desktop screenshot (1440 wide) and a phone one (390 wide) and look at both.
 7. Report in one or two plain lines what changed, with the URL.

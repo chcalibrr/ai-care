@@ -1,3 +1,4 @@
+<?php if (aicc_is_feeder()) { get_template_part('feeder/front-page'); return; } ?>
 <?php get_header(); $demo = aicc_url('book-a-demo');
 $ph = function ($n) { return get_theme_file_uri('assets/img/photos/' . $n . '.webp'); }; ?>
 

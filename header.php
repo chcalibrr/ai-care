@@ -1,3 +1,4 @@
+<?php if (aicc_is_feeder()) { get_template_part('feeder/header'); return; } ?>
 <!doctype html>
 <html <?php language_attributes(); ?>>
 <head>

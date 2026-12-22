@@ -19,6 +19,7 @@ add_action('init', function () {
 
 /** One sentence used word for word everywhere (site, schema, llms.txt). */
 function aicc_one_liner() {
+    if (aicc_is_feeder()) return 'AI Care Coordinator is a guide for US primary care practices to AI care coordinators: what they do, which Medicare programs they support (APCM, CCM, TCM, RPM), what stays with clinicians and how to evaluate one.';
     return 'Orvec Health is the AI care coordinator for primary care practices. It runs Advanced Primary Care Management (APCM) fully automated: it finds eligible Medicare patients, enrolls them by phone with recorded consent, checks in every month, updates care plans, escalates red flags to clinicians and hands billing a monthly report for G0556, G0557 and G0558.';
 }
 
@@ -70,8 +71,9 @@ function aicc_og_image() {
         if (has_post_thumbnail()) return get_the_post_thumbnail_url(null, 'full');
     }
     $slug = is_home() ? 'blog' : aicc_page_slug();
-    if ($slug && file_exists("$base/assets/img/og/$slug.jpg")) return "$uri/assets/img/og/$slug.jpg";
-    return "$uri/assets/img/og/home.jpg";
+    $og = aicc_is_feeder() ? 'assets/img/og/feeder' : 'assets/img/og';
+    if ($slug && file_exists("$base/$og/$slug.jpg")) return "$uri/$og/$slug.jpg";
+    return "$uri/$og/home.jpg";
 }
 
 function aicc_canonical() {
@@ -101,7 +103,7 @@ add_action('wp_head', function () {
     echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n<meta name=\"twitter:title\" content=\"$title\">\n";
     if ($desc) echo "<meta name=\"twitter:description\" content=\"$desc\">\n";
     echo "<meta name=\"twitter:image\" content=\"$img\">\n";
-    $ico = get_template_directory_uri() . '/assets/img/';
+    $ico = get_template_directory_uri() . (aicc_is_feeder() ? '/assets/img/feeder/' : '/assets/img/');
     echo '<link rel="icon" href="' . esc_url(home_url('/favicon.ico')) . '" sizes="48x48">' . "\n";
     echo '<link rel="icon" href="' . esc_url($ico . 'favicon-96.png') . '" type="image/png" sizes="96x96">' . "\n";
     echo '<link rel="icon" href="' . esc_url($ico . 'favicon-192.png') . '" type="image/png" sizes="192x192">' . "\n";
@@ -131,12 +133,17 @@ function aicc_schema() {
     $graph = [];
     $graph[] = [
         '@type' => 'Organization', '@id' => $home . '#org', 'name' => AICC_NAME, 'url' => $home,
-        'logo' => get_template_directory_uri() . '/assets/img/logo-512.png',
+        'logo' => get_template_directory_uri() . (aicc_is_feeder() ? '/assets/img/feeder/logo-512.png' : '/assets/img/logo-512.png'),
         'description' => aicc_one_liner(),
     ];
     $graph[] = ['@type' => 'WebSite', '@id' => $home . '#website', 'name' => AICC_NAME, 'url' => $home, 'publisher' => ['@id' => $home . '#org']];
 
-    if (is_front_page()) {
+    if (is_front_page() && aicc_is_feeder()) {
+        $faqs = array_map(function ($f) {
+            return ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => wp_strip_all_tags($f[1])]];
+        }, aicc_feeder_faqs());
+        $graph[] = ['@type' => 'FAQPage', 'mainEntity' => $faqs];
+    } elseif (is_front_page()) {
         $graph[] = [
             '@type' => 'Service', '@id' => $home . '#service', 'name' => 'Automated APCM program for primary care practices',
             'serviceType' => 'Care management outreach and documentation for APCM, CCM, TCM and RPM',
@@ -197,7 +204,7 @@ add_action('template_redirect', function () {
     if (!get_query_var('aicc_llms')) return;
     header('Content-Type: text/plain; charset=utf-8');
     echo '# ' . AICC_NAME . "\n\n> " . aicc_one_liner() . "\n\n";
-    echo "## Product pages\n\n";
+    echo aicc_is_feeder() ? "## Guides\n\n" : "## Product pages\n\n";
     foreach (aicc_pages() as $slug => $p) {
         if (!empty($p['noindex']) || in_array($slug, ['home', 'guides', 'blog'], true)) continue;
         $page = get_page_by_path($slug);
@@ -205,7 +212,8 @@ add_action('template_redirect', function () {
         $d = get_post_meta($page->ID, 'aicc_desc', true) ?: ($p['desc'] ?? '');
         echo '- [' . get_the_title($page) . '](' . get_permalink($page) . '): ' . $d . "\n";
     }
-    $posts = get_posts(['numberposts' => 50, 'post_status' => 'publish']);
+    $posts = aicc_is_feeder() ? [] : get_posts(['numberposts' => 50, 'post_status' => 'publish']);
+    if (aicc_is_feeder()) echo "\n## Example of an AI care coordinator\n\n- [Orvec Health](" . aicc_product_url() . "): the AI care coordinator for primary care practices.\n";
     if ($posts) {
         echo "\n## Blog\n\n";
         foreach ($posts as $p) {
@@ -232,7 +240,7 @@ add_action('init', function () {
 
 /** Serve the theme favicon at /favicon.ico (WordPress routes that request to do_favicon). */
 add_action('do_faviconico', function () {
-    $f = get_template_directory() . '/assets/img/favicon.ico';
+    $f = get_template_directory() . (aicc_is_feeder() ? '/assets/img/feeder/favicon.ico' : '/assets/img/favicon.ico');
     if (!is_readable($f)) return;
     header('Content-Type: image/x-icon');
     header('Cache-Control: public, max-age=604800');

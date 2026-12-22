@@ -13,7 +13,7 @@ while (have_posts()): the_post();
     <?php if ($label): ?><span class="label"><?php echo esc_html($label); ?></span><?php endif; ?>
     <h1><?php echo esc_html($h1); ?></h1>
     <?php if ($answer): ?><div class="answer"><?php echo esc_html($answer); ?></div><?php endif; ?>
-    <?php if (!$is_form && $answer): ?>
+    <?php if (!$is_form && $answer && !aicc_is_feeder()): ?>
       <div class="hero-ctas" style="margin-top:28px"><a class="btn btn-primary" href="<?php echo esc_url(aicc_url('book-a-demo')); ?>">Book a demo <?php echo aicc_icon('arrow'); ?></a><a class="btn btn-ghost" href="<?php echo esc_url(home_url('/#listen')); ?>"><span class="dot"><?php echo aicc_icon('play'); ?></span>Hear a call</a></div>
     <?php endif; ?>
   </div>

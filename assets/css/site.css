@@ -583,3 +583,8 @@ a.card:hover .arrow::before{transform:translateX(3px)}
 /* Blog: sample call lines */
 .prose blockquote{margin:8px 0 28px;padding:18px 22px;background:var(--tint-2);border-left:3px solid var(--brand);border-radius:0 var(--r) var(--r) 0;color:var(--ink-2)}
 .prose blockquote p{margin:0}
+
+/* Feeder site (aicarecoordinator.com): same system, quiet green accent instead of the Orvec purple. */
+.site-feeder{--brand:#0E7C6B;--brand-700:#0A5F52;--tint:#D5EFE9;--tint-2:#EEF8F5;--tint-3:#BFE5DC}
+.site-feeder .brand svg{width:28px;height:28px}
+.site-feeder .feeder-example{background:var(--tint-2);border-radius:var(--r);padding:16px 20px;margin:28px 0}

@@ -10,7 +10,7 @@
 <article class="prose">
   <?php if (has_post_thumbnail()) { the_post_thumbnail('large', ['style' => 'border-radius:20px;margin-bottom:32px']); } ?>
   <?php the_content(); ?>
-  <?php echo aicc_cta_html(); ?>
+  <?php if (!aicc_is_feeder()) echo aicc_cta_html(); ?>
   <p class="updated">Updated <?php echo esc_html(get_the_modified_date('F j, Y')); ?></p>
 </article>
 <?php endwhile; get_footer();

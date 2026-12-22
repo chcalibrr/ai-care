@@ -6,7 +6,9 @@ if (!defined('ABSPATH')) exit;
 
 // Version comes from style.css so one bump there drives cache-busting, reinstall and Git Updater.
 define('AICC_VER', wp_get_theme(get_template())->get('Version') ?: '1.3.5');
-define('AICC_NAME', 'Orvec Health');
+require_once get_template_directory() . '/inc/feeder.php';
+// Product site: Orvec Health (orvec.ai). Feeder guide site: AI Care Coordinator (aicarecoordinator.com). See inc/feeder.php.
+define('AICC_NAME', aicc_is_feeder() ? 'AI Care Coordinator' : 'Orvec Health');
 
 require_once get_template_directory() . '/inc/pages.php';
 require_once get_template_directory() . '/inc/posts.php';

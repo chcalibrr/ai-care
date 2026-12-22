@@ -93,6 +93,7 @@ function aicc_calculator_html() {
 }
 
 function aicc_cta_html($title = 'See it run with your patient list', $text = 'Book a 20-minute demo. We\'ll walk through a live check-in call and estimate what your practice could bill.') {
+    if (aicc_is_feeder()) return '<p class="feeder-example">For an example of an AI care coordinator in practice, see <a href="' . esc_url(aicc_product_url()) . '">Orvec Health</a>.</p>';
     return '<div class="inline-cta"><div><strong>' . esc_html($title) . '</strong><span>' . esc_html($text) . '</span></div><a class="btn btn-light" href="' . esc_url(aicc_url('book-a-demo')) . '">Book a demo ' . aicc_icon('arrow') . '</a></div>';
 }
 
