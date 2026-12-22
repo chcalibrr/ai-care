@@ -86,6 +86,11 @@ function aicc_install_posts() {
         $existing = get_page_by_path($slug, OBJECT, 'post');
         if ($existing) {
             $id = $existing->ID;
+            if ($existing->post_status === 'future') {
+                // Never leave a blog post scheduled: publish it now.
+                $now = current_time('mysql');
+                wp_update_post(['ID' => $id, 'post_status' => 'publish', 'post_date' => $now, 'post_date_gmt' => get_gmt_from_date($now)]);
+            }
             $last = get_post_meta($id, '_aicc_hash', true);
             if ($last && $last === md5($existing->post_content) && md5($content) !== $last) {
                 wp_update_post(['ID' => $id, 'post_content' => $content, 'post_title' => $p['title']]);
@@ -93,6 +98,7 @@ function aicc_install_posts() {
             }
         } else {
             $date = $p['date'] ?? current_time('mysql');
+            if (strtotime($date) > current_time('timestamp')) $date = current_time('mysql');
             $id = wp_insert_post([
                 'post_type' => 'post', 'post_status' => 'publish', 'post_name' => $slug, 'post_title' => $p['title'],
                 'post_content' => $content, 'post_date' => $date, 'post_date_gmt' => get_gmt_from_date($date),
