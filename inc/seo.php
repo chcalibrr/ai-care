@@ -204,7 +204,8 @@ add_action('template_redirect', function () {
     if (!get_query_var('aicc_llms')) return;
     header('Content-Type: text/plain; charset=utf-8');
     echo '# ' . AICC_NAME . "\n\n> " . aicc_one_liner() . "\n\n";
-    echo aicc_is_feeder() ? "## Guides\n\n" : "## Product pages\n\n";
+    $aicc_has = count(array_filter(aicc_pages(), function ($p) { return !empty($p['guide']); }));
+    if (!aicc_is_feeder() || $aicc_has) echo aicc_is_feeder() ? "## Guides\n\n" : "## Product pages\n\n";
     foreach (aicc_pages() as $slug => $p) {
         if (!empty($p['noindex']) || in_array($slug, ['home', 'guides', 'blog'], true)) continue;
         $page = get_page_by_path($slug);

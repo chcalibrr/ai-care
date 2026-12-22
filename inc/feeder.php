@@ -117,3 +117,11 @@ add_filter('body_class', function ($c) { if (aicc_is_feeder()) $c[] = 'site-feed
 function aicc_feeder_mark() {
     return '<svg aria-hidden="true" viewBox="0 0 64 64" width="28" height="28"><rect x="4" y="4" width="56" height="56" rx="16" fill="#0E7C6B"/><path d="M32 19v26M19 32h26" stroke="#fff" stroke-width="6" stroke-linecap="round"/></svg>';
 }
+
+/**
+ * Let WordPress auto-update this theme on both sites when Git Updater sees a new version on GitHub,
+ * so a push reaches orvec.ai and aicarecoordinator.com even when nobody calls a deploy webhook.
+ */
+add_filter('auto_update_theme', function ($update, $item) {
+    return (isset($item->theme) && $item->theme === 'ai-care') ? true : $update;
+}, 10, 2);
