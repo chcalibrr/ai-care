@@ -620,3 +620,7 @@ a.card:hover .arrow::before{transform:translateX(3px)}
 .art-desc{display:block;color:var(--ink-2);font-size:15.5px}
 @media (max-width:560px){.dir,.art-list{padding-left:20px;padding-right:20px}.dir-sep{display:none}}
 .press-credit{font-size:14px;color:var(--muted);border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:0 0 28px}
+
+/* Beyond APCM strip on the home page (1.16.0) */
+.beyond .lead{max-width:860px;margin:0 auto;text-align:center;font-size:19px;color:var(--ink-2)}
+.beyond .lead a{color:var(--brand);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

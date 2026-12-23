@@ -14,7 +14,7 @@
     <a class="brand" href="<?php echo esc_url(home_url('/')); ?>" aria-label="<?php echo esc_attr(AICC_NAME); ?> home"><?php echo aicc_logo_svg(); ?><span>Orvec <b>Health</b></span></a>
     <ul class="menu" data-menu>
       <li><a href="<?php echo esc_url(aicc_url('apcm')); ?>">APCM</a></li>
-      <li class="has-sub"><a href="<?php echo esc_url(aicc_url('chronic-care-management')); ?>">Other programs</a>
+      <li class="has-sub"><a href="<?php echo esc_url(aicc_url('medication-adherence')); ?>">Programs</a>
         <ul class="sub">
           <?php foreach (aicc_pages() as $slug => $p): if (($p['nav'] ?? '') !== 'programs' || $slug === 'apcm') continue; ?>
             <li><a href="<?php echo esc_url(aicc_url($slug)); ?>"><strong><?php echo esc_html($p['title']); ?></strong><span><?php echo esc_html($p['blurb']); ?></span></a></li>

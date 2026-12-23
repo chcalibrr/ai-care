@@ -242,6 +242,12 @@ foreach (array_merge($e, $e) as $x) echo '<img src="' . esc_url(get_theme_file_u
   </div>
 </section>
 
+<section class="section-tight beyond">
+  <div class="wrap">
+    <p class="lead reveal">APCM is where most practices start. The same coordinator runs the rest of the patient relationship between visits: <a href="<?php echo esc_url(aicc_url('medication-adherence')); ?>">medication adherence</a>, <a href="<?php echo esc_url(aicc_url('glp-1-programs')); ?>">GLP-1 follow-up</a>, <a href="<?php echo esc_url(aicc_url('transitional-care-management')); ?>">post-discharge calls</a> and <a href="<?php echo esc_url(aicc_url('referral-follow-up')); ?>">referrals</a>.</p>
+  </div>
+</section>
+
 <section class="section-tight">
   <div class="wrap">
     <div class="section-head reveal">
