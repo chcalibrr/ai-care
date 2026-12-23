@@ -83,6 +83,15 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'news/2027-medicare-physician-payment-cut-averted' => [
+            'title' => 'Congress offsets the 2027 Medicare physician payment cut',
+            'h1' => 'Congress passes bill that offsets the 2027 Medicare physician payment cut',
+            'seo_title' => '2027 Medicare Physician Payment Cut Averted: What Passed',
+            'desc' => 'The Health Care Extenders and Improvement Act offsets the 2.31% fee schedule cut for 2027. What it means for APCM, CCM, TCM, RPM and primary care billing.',
+            'label' => 'Medicare payment',
+            'answer' => 'Congress passed the Health Care Extenders and Improvement Act on December 20, 2026. It adds 2.365% to the 2027 Medicare conversion factor (1.864% for qualifying APM participants), which offsets the 2.31% cut in the final rule for all of 2027. It does not change APCM, CCM, TCM or RPM billing rules. It was awaiting the President\'s signature as of December 22, 2026.',
+            'date' => '2026-12-22',
+        ],
         'news/cy-2027-physician-fee-schedule-final-rule' => [
             'title' => 'CY 2027 Physician Fee Schedule final rule and care management',
             'h1' => 'CY 2027 Physician Fee Schedule final rule: what changes for APCM, CCM and RPM',
