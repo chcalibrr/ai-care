@@ -104,7 +104,7 @@ function aicc_pages() {
         'remote-patient-monitoring' => [
             'title' => 'Remote Patient Monitoring',
             'h1' => 'Keep RPM patients engaged and their readings coming in',
-            'seo_title' => 'Remote Patient Monitoring (RPM) Engagement with the Orvec Health AI Care Coordinator',
+            'seo_title' => 'Remote Patient Monitoring Platform: RPM Engagement with Orvec Health',
             'desc' => 'Use an AI care coordinator like Orvec Health to keep remote patient monitoring patients sending readings, follow up on missed days and flag out-of-range values to your team.',
             'label' => 'Remote Patient Monitoring (RPM)',
             'answer' => 'RPM only pays when patients keep sending readings and someone follows up on them. An AI care coordinator like Orvec Health calls or texts patients who stop sending data, checks in on out-of-range readings and routes anything clinical to your team.',
