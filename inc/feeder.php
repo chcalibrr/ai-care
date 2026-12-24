@@ -83,6 +83,15 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'news/access-model-new-tracks-co-management-payment' => [
+            'title' => 'CMS adds ACCESS Model tracks; what primary care can bill',
+            'h1' => 'CMS opens new ACCESS Model tracks: what primary care practices can bill',
+            'seo_title' => 'ACCESS Model New Tracks and Co-Management Payment (G0676)',
+            'desc' => 'CMS opened ACCESS Model tracks for heart failure, COPD, SUD and tobacco cessation (start April 1, 2027). How primary care bills the $30 co-management fee.',
+            'label' => 'Medicare models',
+            'answer' => 'On December 18, 2026 CMS opened applications for five new ACCESS Model tracks (heart failure, COPD, substance use disorder, tobacco cessation, MSK follow-on) that start April 1, 2027. Primary care practices do not need to join ACCESS: they can bill a $30 Co-Management Payment (G0676, G0677, G0678) up to three times per patient per track a year for reviewing an ACCESS care update and doing at least 5 minutes of care coordination.',
+            'date' => '2026-12-23',
+        ],
         'news/2027-medicare-physician-payment-cut-averted' => [
             'title' => 'Congress offsets the 2027 Medicare physician payment cut',
             'h1' => 'Congress passes bill that offsets the 2027 Medicare physician payment cut',
