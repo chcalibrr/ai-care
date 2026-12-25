@@ -61,6 +61,16 @@ function aicc_feeder_pages() {
             'answer' => 'Care management vendors fall into three groups: AI care coordinators that make the patient calls themselves, software your own staff uses, and outsourced nurse teams that work in your EHR. Most name the Medicare programs they support (APCM, CCM, TCM, RPM) on their own sites; the list below shows which.',
             'order' => 150, 'section' => 'directory',
         ],
+        'apcm-vs-ccm-vs-pcm' => [
+            'title' => 'APCM vs CCM vs PCM',
+            'h1' => 'APCM vs CCM vs PCM: the differences, codes and same-month rules',
+            'seo_title' => 'APCM vs CCM vs PCM: Differences, Codes and Billing Rules',
+            'desc' => 'APCM, CCM and PCM compared: who qualifies, codes, time requirements, who bills them, and whether they can be billed in the same month for one patient.',
+            'label' => 'Medicare programs',
+            'answer' => 'APCM (G0556-G0558) is a monthly bundle for any consenting Medicare patient whose practitioner runs their primary care, with no minutes to count. CCM (99490 and related codes) is time-based care management for patients with two or more chronic conditions. PCM (99424-99427) is time-based care management for one complex condition, often billed by specialists. The practitioner who bills APCM cannot bill CCM or PCM for the same patient in the same month.',
+            'blurb' => 'Who qualifies, codes and same-month rules',
+            'order' => 20, 'guide' => true,
+        ],
         'privacy-policy' => [
             'title' => 'Privacy Policy',
             'h1' => 'Privacy policy',
