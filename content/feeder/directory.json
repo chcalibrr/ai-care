@@ -20,6 +20,46 @@
       "checked": "2026-12-22"
     },
     {
+      "name": "1bios",
+      "url": "https://www.1bioshealth.com/",
+      "types": [
+        "ai",
+        "team",
+        "software"
+      ],
+      "programs": [
+        "APCM",
+        "PCM",
+        "CCM",
+        "RPM",
+        "RTM"
+      ],
+      "summary": "Combines AI-supported technology with a U.S.-based care team and billing support for practices.",
+      "for": "Medical practices and clinics",
+      "source": "https://www.1bioshealth.com/solutions/advanced-primary-care-management-apcm",
+      "checked": "2026-12-25"
+    },
+    {
+      "name": "Amana Health",
+      "url": "https://www.amanahealth.com/",
+      "types": [
+        "software"
+      ],
+      "programs": [
+        "APCM",
+        "CCM",
+        "PCM",
+        "TCM",
+        "RPM",
+        "RTM",
+        "BHI"
+      ],
+      "summary": "Care-team software with dashboards, tasks and reporting that a practice's own staff runs; it does not supply care staff.",
+      "for": "Clinics and care organizations",
+      "source": "https://www.amanahealth.com/advanced-primary-care-management.html",
+      "checked": "2026-12-25"
+    },
+    {
       "name": "Cadence",
       "url": "https://cadence.care/",
       "types": [
@@ -32,7 +72,7 @@
       "summary": "Remote patient care for chronic conditions: its own physician-led clinical team works with patients between visits, supported by its software.",
       "for": "Health systems and practices",
       "source": "https://cadence.care/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-25"
     },
     {
       "name": "ChartSpan",
@@ -53,6 +93,26 @@
       "checked": "2026-12-22"
     },
     {
+      "name": "ChronicCareIQ",
+      "url": "https://www.chroniccareiq.com/",
+      "types": [
+        "software"
+      ],
+      "programs": [
+        "APCM",
+        "CCM",
+        "PCM",
+        "TCM",
+        "RPM",
+        "RTM",
+        "BHI"
+      ],
+      "summary": "Software platform for patient engagement, monitoring, documentation and billing workflows across chronic care programs, with APCM as a main focus.",
+      "for": "Primary care and multispecialty practices",
+      "source": "https://www.chroniccareiq.com/programs/apcm/",
+      "checked": "2026-12-25"
+    },
+    {
       "name": "CoachCare",
       "url": "https://www.coachcare.com/",
       "types": [
@@ -66,7 +126,7 @@
       "summary": "Remote care management that pairs connected devices with dedicated U.S.-based care managers who support patients between visits.",
       "for": "Physician groups and health systems",
       "source": "https://www.coachcare.com/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-25"
     },
     {
       "name": "HealthArc",
@@ -87,7 +147,7 @@
       "summary": "Care management and remote monitoring platform with connected devices and AI features, with optional managed clinical teams.",
       "for": "Practices and provider groups",
       "source": "https://www.healtharc.io/",
-      "checked": "2026-12-22"
+      "checked": "2026-12-25"
     },
     {
       "name": "Hippocratic AI",
@@ -100,6 +160,44 @@
       "for": "Health systems, payers and pharma",
       "source": "https://www.hippocraticai.com/",
       "checked": "2026-12-22"
+    },
+    {
+      "name": "MayaMD",
+      "url": "https://mayamd.ai/",
+      "types": [
+        "ai",
+        "team"
+      ],
+      "programs": [
+        "APCM",
+        "PCM",
+        "RPM",
+        "BHI"
+      ],
+      "summary": "Remote care management combining conversational AI, a patient app and connected devices, with medical assistants supporting clinicians.",
+      "for": "Primary care and specialty physician practices",
+      "source": "https://mayamd.ai/advanced-primary-care-management",
+      "checked": "2026-12-25"
+    },
+    {
+      "name": "Medsien",
+      "url": "https://medsien.com/",
+      "types": [
+        "team",
+        "software"
+      ],
+      "programs": [
+        "APCM",
+        "CCM",
+        "PCM",
+        "RPM",
+        "RTM",
+        "AWV"
+      ],
+      "summary": "Provides staffed care partners together with EHR-integrated software, training and billing support for practices.",
+      "for": "Primary care practices",
+      "source": "https://medsien.com/advanced-primary-care-management",
+      "checked": "2026-12-25"
     },
     {
       "name": "Prevounce",
