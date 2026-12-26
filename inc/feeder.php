@@ -93,6 +93,15 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/tcm-two-business-day-contact' => [
+            'title' => 'How to make the TCM call within 2 business days of discharge',
+            'h1' => 'How to call patients within 2 business days of hospital discharge for TCM',
+            'seo_title' => 'TCM 2 Business Day Contact: How to Call After Discharge',
+            'desc' => 'How to count the TCM two-business-day window (with 2027 holiday dates), an attempt routine, what the call must cover and what to document.',
+            'label' => 'Transitional care',
+            'answer' => 'For TCM (99495, 99496) you must reach the patient or caregiver by the end of the second business day after discharge, not counting the discharge day, weekends or holidays. The call has to be made by a practitioner or clinical staff and cover the patient\'s status and needs, not just scheduling. If you can\'t reach them, two or more separate, timely, documented attempts still let you bill when the rest of TCM is done.',
+            'date' => '2026-12-26',
+        ],
         'news/access-model-new-tracks-co-management-payment' => [
             'title' => 'CMS adds ACCESS Model tracks; what primary care can bill',
             'h1' => 'CMS opens new ACCESS Model tracks: what primary care practices can bill',
