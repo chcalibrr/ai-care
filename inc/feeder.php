@@ -93,6 +93,15 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/care-coordinator-after-prior-authorization' => [
+            'title' => 'Do care coordinators stay involved after prior authorization is approved?',
+            'h1' => 'Do patient care coordinators stay involved after prior authorization is approved?',
+            'seo_title' => 'Care Coordinators After Prior Authorization Is Approved',
+            'desc' => 'What a care coordinator does after a prior authorization is approved: check the approval, book inside the window, track expiry, confirm the visit.',
+            'label' => 'Referrals and prior auth',
+            'answer' => 'Yes. Approval only covers a specific service, provider, site and date range, so the care coordinator usually stays involved: checking the approval matches the order, telling the patient, booking the service before the authorization expires, sending the authorization number to the performing office, tracking renewals and confirming the service actually happened.',
+            'date' => '2026-12-27',
+        ],
         'blog/tcm-two-business-day-contact' => [
             'title' => 'How to make the TCM call within 2 business days of discharge',
             'h1' => 'How to call patients within 2 business days of hospital discharge for TCM',
