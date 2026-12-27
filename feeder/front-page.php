@@ -49,7 +49,7 @@ $sections = aicc_feeder_sections();
       </a>
       <?php endforeach; ?>
     </div>
-    <p class="hub-more"><?php $first = true; foreach ($sections as $sec => $hub): if (!aicc_feeder_articles_in($sec)) continue; ?><?php if (!$first) echo '<span aria-hidden="true">·</span>'; $first = false; ?><a href="<?php echo esc_url(aicc_url($sec)); ?>">All <?php echo esc_html(strtolower($hub['title'])); ?></a><?php endforeach; ?></p>
+    <p class="hub-more"><?php $first = true; foreach ($sections as $sec => $hub): if (!aicc_feeder_articles_in($sec)) continue; ?><?php if (!$first) echo '<span aria-hidden="true">·</span>'; $first = false; ?><a href="<?php echo esc_url(aicc_url($sec)); ?>"><?php echo esc_html(['news' => 'All news', 'press' => 'All press releases', 'blog' => 'All blog posts'][$sec] ?? $hub['title']); ?></a><?php endforeach; ?></p>
   </div>
 </section>
 <article class="prose">

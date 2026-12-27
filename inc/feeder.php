@@ -168,7 +168,8 @@ function aicc_feeder_articles() {
 
 /**
  * Topic hubs, laid out like a reference site: each topic has an icon, a one-line description, a few
- * hand-picked links and then every guide or article tagged with its key ('topic' => key in the manifests).
+ * hand-picked 'links', then every guide or article tagged with its key ('topic' => key in the manifests),
+ * then 'also' (deep links into other pages).
  * 'menu' says which header dropdown it sits in: 'apcm' (APCM and Medicare) or 'care' (the other care
  * coordination work). The same data draws the dropdowns and the "Browse by topic" cards on the home page.
  * A new article shows up in its topic by itself once it has a 'topic'.
@@ -182,7 +183,12 @@ function aicc_feeder_topics() {
             'links' => [
                 ['Which Medicare programs an AI care coordinator supports', '/#programs'],
             ],
-            'all' => null,
+            'also' => [
+                ['What APCM is and who qualifies', '/apcm-vs-ccm-vs-pcm/#apcm'],
+                ['Billing APCM and CCM in the same month', '/apcm-vs-ccm-vs-pcm/#same-month'],
+                ['Switching patients from CCM to APCM', '/apcm-vs-ccm-vs-pcm/#switching'],
+            ],
+            'all' => ['Compare APCM, CCM and PCM', '/apcm-vs-ccm-vs-pcm/'],
         ],
         'payment' => [
             'menu' => 'apcm', 'icon' => 'receipt',
@@ -196,6 +202,9 @@ function aicc_feeder_topics() {
             'title' => 'Discharges, referrals and prior auth',
             'desc' => 'The calls and follow-up after a hospital stay, a referral or an approval, and who on the team does them.',
             'links' => [],
+            'also' => [
+                ['Where TCM fits next to APCM, CCM and RPM', '/#programs'],
+            ],
             'all' => ['All blog posts', '/blog/'],
         ],
         'choosing' => [
@@ -233,6 +242,7 @@ function aicc_feeder_topic_links($key, $max = 5) {
     $arts = array_filter(aicc_feeder_articles(), function ($a) use ($key) { return ($a['topic'] ?? '') === $key; });
     uasort($arts, function ($a, $b) { return strcmp($b['date'] ?? '', $a['date'] ?? ''); });
     foreach ($arts as $slug => $a) $out[] = [$a['title'], aicc_url($slug)];
+    foreach ($t['also'] ?? [] as $l) $out[] = [$l[0], home_url($l[1])];
     return array_slice($out, 0, $max);
 }
 
