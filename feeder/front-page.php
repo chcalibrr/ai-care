@@ -1,15 +1,55 @@
 <?php
-/** Feeder site (aicarecoordinator.com) home: one long reference guide. Body is content/feeder/home.html. */
+/** Feeder site (aicarecoordinator.com) home: short answer, topic hubs, latest articles, then the reference guide (content/feeder/home.html). */
 if (!defined('ABSPATH')) exit;
 get_header();
 $id = (int) get_option('page_on_front');
-$guides = array_filter(aicc_feeder_pages(), function ($p) { return !empty($p['guide']); });
+$chips = [
+    ['APCM vs CCM vs PCM', aicc_url('apcm-vs-ccm-vs-pcm')],
+    ['TCM 2-day call', aicc_url('blog/tcm-two-business-day-contact')],
+    ['2027 fee schedule', aicc_url('news/cy-2027-physician-fee-schedule-final-rule')],
+    ['Vendor directory', aicc_url('directory')],
+];
+$sections = aicc_feeder_sections();
 ?>
 <section class="page-hero dotted">
   <div class="wrap">
     <span class="label">Guide for primary care practices</span>
     <h1>AI care coordinator: what it is and how primary care practices use one</h1>
     <div class="answer">An AI care coordinator is software that makes the routine patient calls a care coordinator would: enrolling Medicare patients in care programs with recorded consent, monthly check-ins, calls after a hospital discharge, and the notes that go with them. It follows the practice's protocols and hands anything clinical to the practice's own clinicians.</div>
+    <div class="hub-chips"><span>Popular:</span><?php foreach ($chips as $c): ?><a href="<?php echo esc_url($c[1]); ?>"><?php echo esc_html($c[0]); ?></a><?php endforeach; ?></div>
+  </div>
+</section>
+<section class="hub" id="topics">
+  <div class="wrap">
+    <div class="hub-title"><h2>Browse by topic</h2><p>Each topic has the guides, news and how-tos for that part of care coordination.</p></div>
+    <div class="hub-grid">
+      <?php foreach (aicc_feeder_topics() as $key => $t): ?>
+      <div class="hub-card">
+        <span class="hub-ic"><?php echo aicc_feeder_icon($t['icon']); ?></span>
+        <h3><?php echo esc_html($t['title']); ?></h3>
+        <p><?php echo esc_html($t['desc']); ?></p>
+        <ul>
+          <?php foreach (aicc_feeder_topic_links($key, 5) as $l): ?><li><a href="<?php echo esc_url($l[1]); ?>"><?php echo esc_html($l[0]); ?></a></li><?php endforeach; ?>
+        </ul>
+        <?php if (!empty($t['all'])): ?><a class="hub-all" href="<?php echo esc_url(home_url($t['all'][1])); ?>"><?php echo esc_html($t['all'][0]); ?> <?php echo aicc_icon('arrow'); ?></a><?php endif; ?>
+      </div>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+<section class="hub hub-latest">
+  <div class="wrap">
+    <div class="hub-title"><h2>Latest</h2><p>Medicare rule changes and practical how-tos for running care management, newest first.</p></div>
+    <div class="hub-news">
+      <?php foreach (aicc_feeder_latest(3) as $key => $a): $sec = strtok($key, '/'); ?>
+      <a class="news-card" href="<?php echo esc_url(aicc_url($key)); ?>">
+        <span class="news-meta"><b><?php echo esc_html($sections[$sec]['title'] ?? ''); ?></b> <?php echo esc_html(wp_date('M j, Y', strtotime(($a['date'] ?? gmdate('Y-m-d')) . ' 12:00:00 UTC'))); ?></span>
+        <strong><?php echo esc_html($a['title']); ?></strong>
+        <span class="news-desc"><?php echo esc_html($a['desc'] ?? ''); ?></span>
+      </a>
+      <?php endforeach; ?>
+    </div>
+    <p class="hub-more"><?php $first = true; foreach ($sections as $sec => $hub): if (!aicc_feeder_articles_in($sec)) continue; ?><?php if (!$first) echo '<span aria-hidden="true">·</span>'; $first = false; ?><a href="<?php echo esc_url(aicc_url($sec)); ?>">All <?php echo esc_html(strtolower($hub['title'])); ?></a><?php endforeach; ?></p>
   </div>
 </section>
 <article class="prose">
@@ -17,14 +57,6 @@ $guides = array_filter(aicc_feeder_pages(), function ($p) { return !empty($p['gu
   // Read straight from the theme so the home guide can't drift from the repo.
   echo do_shortcode(file_get_contents(get_template_directory() . '/content/feeder/home.html'));
   ?>
-  <?php if ($guides): ?>
-  <h2 id="guides">Guides</h2>
-  <ul>
-    <?php foreach ($guides as $slug => $p): ?>
-      <li><a href="<?php echo esc_url(aicc_url($slug)); ?>"><?php echo esc_html($p['h1'] ?? $p['title']); ?></a><?php if (!empty($p['blurb'])) echo ': ' . esc_html($p['blurb']); ?></li>
-    <?php endforeach; ?>
-  </ul>
-  <?php endif; ?>
   <h2 id="faq">Frequently asked questions</h2>
   <div class="faq">
     <?php foreach (aicc_feeder_faqs() as $f): ?>

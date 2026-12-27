@@ -69,7 +69,7 @@ function aicc_feeder_pages() {
             'label' => 'Medicare programs',
             'answer' => 'APCM (G0556-G0558) is a monthly bundle for any consenting Medicare patient whose practitioner runs their primary care, with no minutes to count. CCM (99490 and related codes) is time-based care management for patients with two or more chronic conditions. PCM (99424-99427) is time-based care management for one complex condition, often billed by specialists. The practitioner who bills APCM cannot bill CCM or PCM for the same patient in the same month.',
             'blurb' => 'Who qualifies, codes and same-month rules',
-            'order' => 20, 'guide' => true,
+            'order' => 20, 'guide' => true, 'topic' => 'programs',
         ],
         'privacy-policy' => [
             'title' => 'Privacy Policy',
@@ -94,6 +94,7 @@ function aicc_feeder_pages() {
 function aicc_feeder_articles() {
     return [
         'blog/care-coordinator-after-prior-authorization' => [
+            'topic' => 'transitions',
             'title' => 'Do care coordinators stay involved after prior authorization is approved?',
             'h1' => 'Do patient care coordinators stay involved after prior authorization is approved?',
             'seo_title' => 'Care Coordinators After Prior Authorization Is Approved',
@@ -103,6 +104,7 @@ function aicc_feeder_articles() {
             'date' => '2026-12-27',
         ],
         'blog/tcm-two-business-day-contact' => [
+            'topic' => 'transitions',
             'title' => 'How to make the TCM call within 2 business days of discharge',
             'h1' => 'How to call patients within 2 business days of hospital discharge for TCM',
             'seo_title' => 'TCM 2 Business Day Contact: How to Call After Discharge',
@@ -112,6 +114,7 @@ function aicc_feeder_articles() {
             'date' => '2026-12-26',
         ],
         'news/access-model-new-tracks-co-management-payment' => [
+            'topic' => 'payment',
             'title' => 'CMS adds ACCESS Model tracks; what primary care can bill',
             'h1' => 'CMS opens new ACCESS Model tracks: what primary care practices can bill',
             'seo_title' => 'ACCESS Model New Tracks and Co-Management Payment (G0676)',
@@ -121,6 +124,7 @@ function aicc_feeder_articles() {
             'date' => '2026-12-23',
         ],
         'news/2027-medicare-physician-payment-cut-averted' => [
+            'topic' => 'payment',
             'title' => 'Congress offsets the 2027 Medicare physician payment cut',
             'h1' => 'Congress passes bill that offsets the 2027 Medicare physician payment cut',
             'seo_title' => '2027 Medicare Physician Payment Cut Averted: What Passed',
@@ -130,6 +134,7 @@ function aicc_feeder_articles() {
             'date' => '2026-12-22',
         ],
         'news/cy-2027-physician-fee-schedule-final-rule' => [
+            'topic' => 'payment',
             'title' => 'CY 2027 Physician Fee Schedule final rule and care management',
             'h1' => 'CY 2027 Physician Fee Schedule final rule: what changes for APCM, CCM and RPM',
             'seo_title' => '2027 Physician Fee Schedule Final Rule: APCM, CCM and RPM',
@@ -159,6 +164,95 @@ function aicc_feeder_articles() {
             'source' => ['name' => 'PR Newswire', 'url' => 'https://finance.yahoo.com/healthcare/articles/harmonycares-medical-group-advances-value-140000695.html', 'date' => '2026-12-08'],
         ],
     ];
+}
+
+/**
+ * Topic hubs, laid out like a reference site: each topic has an icon, a one-line description, a few
+ * hand-picked links and then every guide or article tagged with its key ('topic' => key in the manifests).
+ * 'menu' says which header dropdown it sits in: 'apcm' (APCM and Medicare) or 'care' (the other care
+ * coordination work). The same data draws the dropdowns and the "Browse by topic" cards on the home page.
+ * A new article shows up in its topic by itself once it has a 'topic'.
+ */
+function aicc_feeder_topics() {
+    return [
+        'programs' => [
+            'menu' => 'apcm', 'icon' => 'clipboard',
+            'title' => 'APCM and Medicare care programs',
+            'desc' => 'What APCM, CCM, PCM, TCM and RPM pay for, who qualifies and which ones can be billed together.',
+            'links' => [
+                ['Which Medicare programs an AI care coordinator supports', '/#programs'],
+            ],
+            'all' => null,
+        ],
+        'payment' => [
+            'menu' => 'apcm', 'icon' => 'receipt',
+            'title' => 'Medicare payment and rule changes',
+            'desc' => 'The 2027 fee schedule, new billing codes and payment models, with what changes for primary care.',
+            'links' => [],
+            'all' => ['All news', '/news/'],
+        ],
+        'transitions' => [
+            'menu' => 'care', 'icon' => 'route',
+            'title' => 'Discharges, referrals and prior auth',
+            'desc' => 'The calls and follow-up after a hospital stay, a referral or an approval, and who on the team does them.',
+            'links' => [],
+            'all' => ['All blog posts', '/blog/'],
+        ],
+        'choosing' => [
+            'menu' => 'care', 'icon' => 'compass',
+            'title' => 'Choosing an AI care coordinator',
+            'desc' => 'What the software does, what stays with your clinicians, what to ask vendors and who offers one.',
+            'links' => [
+                ['What an AI care coordinator does', '/#what-it-does'],
+                ['What stays with your clinicians', '/#clinicians'],
+                ['How to evaluate an AI care coordinator', '/#evaluate'],
+                ['Directory of AI care coordinator vendors', '/directory/'],
+            ],
+            'all' => ['Browse the directory', '/directory/'],
+        ],
+    ];
+}
+
+/** The two header dropdowns. */
+function aicc_feeder_menus() {
+    return [
+        'apcm' => 'APCM and Medicare',
+        'care' => 'Care coordination',
+    ];
+}
+
+/** Links in one topic: hand-picked first, then tagged guides, then tagged articles newest first. [label, url]. */
+function aicc_feeder_topic_links($key, $max = 5) {
+    $t = aicc_feeder_topics()[$key] ?? null;
+    if (!$t) return [];
+    $out = [];
+    foreach ($t['links'] as $l) $out[] = [$l[0], home_url($l[1])];
+    foreach (aicc_feeder_pages() as $slug => $p) {
+        if (($p['topic'] ?? '') === $key && empty($p['parent'])) $out[] = [$p['title'], aicc_url($slug)];
+    }
+    $arts = array_filter(aicc_feeder_articles(), function ($a) use ($key) { return ($a['topic'] ?? '') === $key; });
+    uasort($arts, function ($a, $b) { return strcmp($b['date'] ?? '', $a['date'] ?? ''); });
+    foreach ($arts as $slug => $a) $out[] = [$a['title'], aicc_url($slug)];
+    return array_slice($out, 0, $max);
+}
+
+/** Newest articles across news, blog and press. */
+function aicc_feeder_latest($n = 3) {
+    $all = aicc_feeder_articles();
+    uasort($all, function ($a, $b) { return strcmp($b['date'] ?? '', $a['date'] ?? ''); });
+    return array_slice($all, 0, $n, true);
+}
+
+/** Line icons for the topic hubs (24px grid, stroke follows currentColor). */
+function aicc_feeder_icon($name) {
+    $a = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">';
+    $i = [
+        'clipboard' => '<rect x="5" y="4.5" width="14" height="16" rx="2"/><path d="M9 4.5V3.8c0-.4.3-.8.8-.8h4.4c.5 0 .8.4.8.8v.7M9 11h6M9 15h4"/>',
+        'receipt'   => '<path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9.5 8h5M9.5 12h5M9.5 16h3"/>',
+        'route'     => '<circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M8.2 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.8"/>',
+        'compass'   => '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
+    ];
+    return isset($i[$name]) ? $a . $i[$name] . '</svg>' : '';
 }
 
 /** The two article sections on the feeder. */
