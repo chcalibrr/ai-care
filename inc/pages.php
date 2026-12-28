@@ -121,11 +121,11 @@ function aicc_pages() {
         ],
         'patient-care-coordination' => [
             'title' => 'Patient Care Coordination',
-            'h1' => 'Patient care coordination for primary care practices',
-            'seo_title' => 'What Does a Patient Care Coordinator Do? How Practices Get Paid',
-            'desc' => 'What patient care coordination is, which Medicare programs pay primary care practices for it (APCM, CCM, TCM) and how an AI care coordinator like Orvec Health scales it.',
+            'h1' => 'Patient care coordination: what it is and what a care coordinator does',
+            'seo_title' => 'Patient Care Coordination: What a Care Coordinator Does',
+            'desc' => 'Care coordination in primary care: what it includes, what a patient care coordinator does, how it differs from case management and how Medicare pays for it.',
             'label' => 'Care coordination',
-            'answer' => 'Patient care coordination means organizing a patient\'s care and sharing information across everyone involved in it. Medicare pays primary care practices for it through programs like APCM, CCM and TCM, and an AI care coordinator like Orvec Health can do the routine outreach for every patient.',
+            'answer' => 'Patient care coordination means deliberately organizing a patient\'s care and sharing information across everyone involved in it, and a patient care coordinator does the day-to-day work: follow-up after discharges and referrals, booking, care plan updates and check-ins between visits. Medicare pays primary care practices for it through APCM, CCM, TCM and RPM, and an AI care coordinator like Orvec Health can make the routine contacts for every patient.',
             'order' => 60, 'nav' => 'resources', 'blurb' => 'What it is and how practices get paid',
         ],
         'revenue-calculator' => [
