@@ -93,6 +93,16 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/canceled-specialist-appointment-referral' => [
+            'topic' => 'transitions',
+            'title' => 'How to catch a canceled specialist appointment and reopen the referral',
+            'h1' => 'How to catch a canceled specialist appointment and reopen the referral',
+            'seo_title' => 'Canceled Specialist Appointment: How to Reopen the Referral',
+            'desc' => 'How a referring practice detects canceled or missed specialist visits (four checks on open referrals) and reopens the referral: call, rebook, recheck auth, close with a reason.',
+            'label' => 'Referrals',
+            'answer' => 'Keep every referral open until a consult note or a "did not attend" notice comes back, and check open referrals on a schedule: was a date booked, is it still on, did the visit happen, did the note arrive. When a check turns up a cancellation, set the status, call the patient within a few days, rebook or redirect, recheck any prior authorization, and tell the referring clinician if it matters clinically.',
+            'date' => '2026-12-28',
+        ],
         'blog/care-coordinator-after-prior-authorization' => [
             'topic' => 'transitions',
             'title' => 'Do care coordinators stay involved after prior authorization is approved?',

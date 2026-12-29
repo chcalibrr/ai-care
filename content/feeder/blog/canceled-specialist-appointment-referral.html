@@ -1,0 +1,55 @@
+<p>A referring clinic catches a canceled specialist appointment by treating every referral as open until a consult note or a "did not attend" notice comes back, and by checking each open referral on a fixed schedule: confirm a date was booked, check the visit happened on that date, and chase any note that is overdue. When the check shows a cancellation, the referral is reopened the same week: the patient is called, the reason is recorded, the visit is rebooked or the referral is closed with a reason, and the referring clinician is told. Most practices don't miss cancellations because nobody cares. They miss them because a referral marked "scheduled" looks finished in the work queue.</p>
+
+<h2 id="why">Why canceled appointments slip through</h2>
+<p>The scale is bigger than most practices expect. In a study of more than 100,000 referral scheduling attempts from a large primary care network to 20 specialties, only 34.8% ended in a documented completed appointment, and 38.9% never had an appointment date recorded at all (<a href="https://pubmed.ncbi.nlm.nih.gov/29532299/" rel="nofollow noopener" target="_blank">Patel et al., J Gen Intern Med, 2018</a>). Cancellations sit in between: the referral was booked, so it stops looking like a problem, and then the visit quietly doesn't happen.</p>
+<p>The usual reasons are ordinary ones. The patient cancels by phone with the specialist's front desk and nobody tells the referring practice. The specialist's office reschedules and the new date falls outside an insurance authorization. The patient no-shows, and the "did not attend" letter goes to a fax inbox nobody owns. Or the specialist sends the patient on to another specialist and the referring practice only finds out months later.</p>
+
+<h2 id="detect">How to detect a canceled appointment</h2>
+<p>CMS's guide to managing referrals puts it simply: the referring practice "should either receive a referral note or notification that the patient did not show or canceled", and many clinics "periodically review open referrals and track down what happened, calling the specialist if needed" (<a href="https://www.cms.gov/priorities/innovation/files/x/tcpi-changepkgmod-referrals.pdf" rel="nofollow noopener" target="_blank">CMS TCPI change package: Managing Referrals</a>). In practice that review is four checks.</p>
+<table><thead><tr><th>Check</th><th>When</th><th>What it catches</th></tr></thead><tbody>
+<tr><td><strong>Was a date booked?</strong></td><td>5 to 7 business days after the referral is sent (sooner for urgent)</td><td>Referrals never scheduled, or booked and canceled before anyone wrote down the date</td></tr>
+<tr><td><strong>Is the date still on?</strong></td><td>A few days before the appointment</td><td>Cancellations and reschedules made directly with the specialist's office</td></tr>
+<tr><td><strong>Did the visit happen?</strong></td><td>1 to 2 business days after the appointment date</td><td>No-shows and same-day cancellations</td></tr>
+<tr><td><strong>Did the note come back?</strong></td><td>14 to 21 days after the appointment date</td><td>Visits that happened but never closed the loop, and visits that didn't happen and were never reported</td></tr>
+</tbody></table>
+<p>Each check is a call or portal look-up to the specialist's office or a short call or text to the patient. Ask the patient: "Did you see Dr. Lee on the 14th?" Patients are often the quickest source, and the question also tells you whether they still want the visit.</p>
+<p>Two habits make the checks work. First, give each referral a status beyond "sent" and "scheduled": canceled, no-show, rescheduled, declined, unable to reach, completed. Second, don't let "scheduled" count as done. A referral closes only when the consult report (or a notice that the patient didn't attend) is filed in the chart. That is also how the MIPS quality measure <a href="https://qpp.cms.gov/docs/QPP_quality_measure_specifications/CQM-Measures/2026_Measure_374_MIPSCQM.pdf" rel="nofollow noopener" target="_blank">Closing the Referral Loop: Receipt of Specialist Report (#374)</a> counts it: the referring clinician has to receive a report from the specialist.</p>
+
+<h2 id="reopen">How to reopen the referral</h2>
+<ol class="page-steps">
+<li><strong>Set the status to canceled or no-show, with the date.</strong> Keep the original referral open rather than creating a new one, so the history stays in one place.</li>
+<li><strong>Call the patient within a few days.</strong> Find out why: transport, cost, the wait, they felt better, they didn't understand why they were sent, or they already saw someone else. The reason decides the next step.</li>
+<li><strong>Rebook or redirect.</strong> If the patient still needs the visit, offer to book it, or give the specialist's office a three-way call. If the wait or distance was the problem, ask the referring clinician whether another specialist or an eConsult will do.</li>
+<li><strong>Check the paperwork still holds.</strong> A new date can fall outside a prior authorization or a plan's referral window, or after a January plan change. Recheck before the new visit (see <a href="/blog/care-coordinator-after-prior-authorization/">what happens after a prior authorization is approved</a>).</li>
+<li><strong>Tell the referring clinician when it matters clinically.</strong> A canceled routine dermatology visit can wait for the next check. A canceled cardiology or oncology visit, or a cancellation after a worrying result, should go to the clinician the same day.</li>
+<li><strong>Close it with a reason if it won't happen.</strong> If the patient declines or can't be reached after several attempts, close the referral as declined or unable to reach, document the attempts, and flag it for the next visit so the clinician can raise it face to face.</li>
+</ol>
+
+<h2 id="specialist">Ask the specialist's office to help</h2>
+<p>The same CMS guide gives the specialist practice its half of the job: "notify referring clinicians of no shows, cancellations, or if the specialist referred the patient to another specialist." Most specialist offices will do this if asked once and given one place to send it. For the practices you refer to most, agree on three things: a named contact on each side, where cancellation and no-show notices go (a shared referral inbox or EHR message pool, not a person's fax), and how fast. A short written referral agreement with your top five specialties will catch more cancellations than any software.</p>
+
+<h2 id="who">Who usually does what</h2>
+<table><thead><tr><th>Task</th><th>Usually owned by</th></tr></thead><tbody>
+<tr><td>Sending the referral, records and any prior authorization</td><td>Referral coordinator or the ordering clinician's MA</td></tr>
+<tr><td>Running the four checks on open referrals</td><td>Referral or care coordinator, from a shared work queue</td></tr>
+<tr><td>Calling the patient after a cancellation and rebooking</td><td>Care coordinator</td></tr>
+<tr><td>Deciding on a different specialist, an eConsult or urgency</td><td>Referring clinician</td></tr>
+<tr><td>Filing the consult note and closing the referral</td><td>Referral coordinator or medical records</td></tr>
+</tbody></table>
+<p>In a small practice one person often does all of it, and the checks are what get dropped when the phones get busy. The checks and the patient calls are routine and run on a schedule, so some practices hand them to an outside service or an AI care coordinator such as <a href="https://orvec.ai/referral-follow-up/">Orvec Health</a>, with clinical decisions left to the care team. Vendors that do referral follow-up are listed in the <a href="/directory/">care management vendor directory</a>. For patients enrolled in APCM or CCM, referral tracking is part of the care coordination those programs pay for (see <a href="/apcm-vs-ccm-vs-pcm/">APCM vs CCM vs PCM</a>).</p>
+
+<h2 id="faq">FAQ</h2>
+<div class="faq">
+<details><summary>How often should a practice review open referrals?</summary><div><p>Weekly works for most primary care practices, with urgent referrals checked within a day or two. The review should look at every referral with no date booked, every appointment date that has passed, and every consult note more than two to three weeks overdue.</p></div></details>
+<details><summary>Is the specialist required to tell the referring practice about a cancellation?</summary><div><p>Usually not by law, but it is expected good practice. CMS's referral guidance says the specialty practice should notify referring clinicians of no-shows, cancellations and onward referrals. Most offices will do it if you agree where the notice goes.</p></div></details>
+<details><summary>Should a canceled referral be closed or reopened?</summary><div><p>Reopened first. Keep the same referral, set its status to canceled, and call the patient. Close it only once the visit is rebooked and completed, or the patient declines or can't be reached and the attempts are documented.</p></div></details>
+<details><summary>When is a referral loop actually closed?</summary><div><p>When the referring practice has the specialist's consult report, or a notice that the patient did not attend, filed in the chart and seen by the referring clinician. An appointment that is only booked doesn't close the loop.</p></div></details>
+<details><summary>Can referral follow-up count toward care management billing?</summary><div><p>For patients enrolled in APCM or CCM, coordinating with specialists and tracking referrals is part of the care coordination those programs cover, as long as the program's other requirements are met. Referral follow-up on its own is not a separately billable Medicare service.</p></div></details>
+</div>
+
+<div class="sources"><h2>Sources</h2><ol>
+<li><a href="https://www.cms.gov/priorities/innovation/files/x/tcpi-changepkgmod-referrals.pdf" rel="nofollow noopener" target="_blank">CMS: Transforming Clinical Practice Initiative change package, Managing Referrals</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/29532299/" rel="nofollow noopener" target="_blank">Patel MP et al.: Closing the Referral Loop, an Analysis of Primary Care Referrals to Specialists in a Large Health System (J Gen Intern Med, 2018)</a></li>
+<li><a href="https://qpp.cms.gov/docs/QPP_quality_measure_specifications/CQM-Measures/2026_Measure_374_MIPSCQM.pdf" rel="nofollow noopener" target="_blank">CMS Quality Payment Program: Quality ID #374, Closing the Referral Loop: Receipt of Specialist Report (2026)</a></li>
+<li><a href="https://www.cms.gov/outreach-and-education/medicare-learning-network-mln/mlnproducts/downloads/chroniccaremanagement.pdf" rel="nofollow noopener" target="_blank">CMS MLN: Chronic Care Management Services</a></li>
+</ol></div>
