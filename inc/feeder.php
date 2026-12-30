@@ -93,6 +93,16 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/why-patients-dont-answer-calls-from-doctors-office' => [
+            'topic' => 'programs',
+            'title' => 'Why Medicare patients don\'t answer calls from their doctor\'s office',
+            'h1' => 'Why Medicare patients don\'t answer calls from their doctor\'s office, and what helps',
+            'seo_title' => 'Why Patients Don\'t Answer Calls From the Doctor\'s Office',
+            'desc' => 'Why older patients ignore calls from their practice (unknown number, Spam Likely labels, scam fear) and what helps: one known number, the right voicemail, an attempt routine.',
+            'label' => 'Patient outreach',
+            'answer' => 'Most Medicare patients don\'t answer because they can\'t tell the call is from their doctor: an unknown number, a "Spam Likely" label and years of scam calls aimed at older adults. What helps most is calling from one number the patient knows, leaving a short voicemail that names the doctor and gives the office number to call back, and telling the patient at the visit that the call is coming.',
+            'date' => '2026-12-29',
+        ],
         'blog/canceled-specialist-appointment-referral' => [
             'topic' => 'transitions',
             'title' => 'How to catch a canceled specialist appointment and reopen the referral',
@@ -140,7 +150,7 @@ function aicc_feeder_articles() {
             'seo_title' => '2027 Medicare Physician Payment Cut Averted: What Passed',
             'desc' => 'The Health Care Extenders and Improvement Act offsets the 2.31% fee schedule cut for 2027. What it means for APCM, CCM, TCM, RPM and primary care billing.',
             'label' => 'Medicare payment',
-            'answer' => 'Congress passed the Health Care Extenders and Improvement Act on December 20, 2026. It adds 2.365% to the 2027 Medicare conversion factor (1.864% for qualifying APM participants), which offsets the 2.31% cut in the final rule for all of 2027. It does not change APCM, CCM, TCM or RPM billing rules. It was awaiting the President\'s signature as of December 22, 2026.',
+            'answer' => 'Congress passed the Health Care Extenders and Improvement Act on December 20, 2026. It adds 2.365% to the 2027 Medicare conversion factor (1.864% for qualifying APM participants), which offsets the 2.31% cut in the final rule for all of 2027. It does not change APCM, CCM, TCM or RPM billing rules. It was signed into law in late December 2026 (reported December 29).',
             'date' => '2026-12-22',
         ],
         'news/cy-2027-physician-fee-schedule-final-rule' => [
