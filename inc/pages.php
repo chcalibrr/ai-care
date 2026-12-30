@@ -42,7 +42,7 @@ function aicc_pages() {
             'title' => 'APCM Billing Codes',
             'h1' => 'G0556, G0557 and G0558: the APCM billing codes explained',
             'seo_title' => 'G0556, G0557, G0558: APCM Billing Codes Explained',
-            'desc' => 'What HCPCS codes G0556, G0557 and G0558 cover, approx. 2025 rates, who bills at each level, the monthly billing rules and what to document for APCM.',
+            'desc' => 'G0556, G0557 and G0558 CPT code descriptions: what each HCPCS code covers, approx. 2025 rates, who bills at each level, the monthly billing rules and what to document for APCM.',
             'label' => 'APCM guide',
             'answer' => 'APCM is billed with three HCPCS codes, once per patient per calendar month and with no time minimum: G0556 for zero or one chronic condition, G0557 for two or more, and G0558 for two or more when the patient is a Qualified Medicare Beneficiary.',
             'order' => 12, 'guide' => true,
