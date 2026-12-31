@@ -12,7 +12,7 @@ $ph = function ($n) { return get_theme_file_uri('assets/img/photos/' . $n . '.we
       <p class="lead">Medicare pays your practice every month for each patient you look after between visits. We make every call, so you collect that money for your whole panel without adding staff.</p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="<?php echo esc_url($demo); ?>">Book a demo</a>
-        <a class="btn btn-text" href="#listen"><span class="dot"><?php echo aicc_icon('play'); ?></span>Hear an enrollment call</a>
+        <a class="btn btn-text" href="#listen" data-hcta><span class="dot"><?php echo aicc_icon('play'); ?></span>Hear an enrollment call</a>
       </div>
       <div class="hero-note">
         <span><?php echo aicc_icon('check'); ?>Supports 500+ clinics and EHRs</span>
@@ -29,10 +29,12 @@ $ph = function ($n) { return get_theme_file_uri('assets/img/photos/' . $n . '.we
         <div class="event" data-ev><div class="ava pt">LK</div><div><strong>Red flag escalated</strong><span>Linda K., 80 F</span></div><em class="tag red">On-call RN</em></div>
         <div class="event" data-ev><div class="ava pt">RT</div><div><strong>Care plan updated</strong><span>Robert T., 75 M</span></div><em class="tag">G0556</em></div>
       </div>
-      <div class="callcard">
-        <div class="callcard-top"><div class="ava"><?php echo aicc_mark_svg(); ?></div><div><strong>Ava · Dr. Patel's office</strong><span>Calling Helen W., 74</span></div><span class="timer" data-timer>0:00</span></div>
+      <div class="callcard" data-hscript="<?php echo esc_attr(wp_json_encode(aicc_call_script())); ?>">
+        <div class="callcard-top"><div class="ava"><?php echo aicc_mark_svg(); ?></div><div><strong>Ava · Dr. Patel's office</strong><span data-hsub>Calling Helen W., 74</span></div><div class="cc-rt"><span class="timer" data-timer>0:00</span><div class="hear-hint" aria-hidden="true"><b>Hear me</b><svg width="22" height="26" viewBox="0 0 22 26" fill="none"><path d="M4 2c6 3 11 9 11 19" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M10 17l5 5.5 4.5-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><button class="cc-play" type="button" data-hplay aria-label="Hear the call"><?php echo aicc_icon('play'); ?></button></div></div>
         <div class="wave" data-wave><?php echo str_repeat('<i></i>', 40); ?></div>
+        <div class="cc-seek" data-hseek role="slider" tabindex="0" aria-label="Seek in the call" aria-valuemin="0" aria-valuemax="107" aria-valuenow="0"><i data-hseekf></i></div>
         <div class="lines" data-lines></div>
+        <audio preload="none" data-haudio src="<?php echo esc_url(get_template_directory_uri() . '/assets/audio/sample-check-in-call.mp3?v=' . AICC_VER); ?>"></audio>
       </div>
     </div>
   </div>

@@ -86,8 +86,10 @@
         e.style.zIndex = 10 - d;
       });
     };
+    var card = $('.callcard', hero), mode = 'demo', gen = 0;
     var loopHero = async function () {
-      while (heroRun) {
+      var g = ++gen;
+      while (heroRun && mode === 'demo' && g === gen) {
         stackTo(-1);
         wave.classList.remove('idle');
         t0 = Date.now(); clearInterval(tick);
@@ -98,13 +100,106 @@
           onLine: function (i) { var k = Math.min(evs.length - 1, Math.floor(i * evs.length / heroLines.length)); if (k !== front) stackTo(k); },
           done: function () { finished = true; }
         });
-        while (!finished && heroRun) await sleep(300);
+        while (!finished && heroRun && mode === 'demo' && g === gen) await sleep(300);
+        if (mode !== 'demo' || g !== gen) return;
         stackTo(evs.length - 1);
         wave.classList.add('idle'); clearInterval(tick);
         await sleep(4000);
       }
     };
-    whenVisible(hero, function () { heroRun = true; loopHero(); }, function () { heroRun = false; clearInterval(tick); if (cancel) cancel(); });
+    whenVisible(hero, function () { heroRun = true; if (mode === 'demo') loopHero(); }, function () { heroRun = false; if (mode === 'demo') { clearInterval(tick); if (cancel) cancel(); } });
+
+    // Listen in place: play the real enrollment call in the card, with a scrub bar
+    var au = $('[data-haudio]', hero), pbtn = $('[data-hplay]', hero), seek = $('[data-hseek]', hero), seekf = $('[data-hseekf]', hero), sub = $('[data-hsub]', hero);
+    if (au && pbtn && seek) {
+      var A = JSON.parse(card.getAttribute('data-hscript') || '[]'), subDemo = sub.textContent, shown = -1, raf = 0, pending = null, backT = null;
+      var D = function () { return au.duration || 106.8; };
+      var fmtT = function (x) { x = Math.floor(x); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); };
+      var line = function (l, now) {
+        var d = document.createElement('div');
+        d.className = 'msg ' + l[0] + (now ? ' show' : '');
+        d.innerHTML = '<span class="who">' + (l[0] === 'ai' ? 'Ava' : 'Michael') + '</span>' + esc(l[1]);
+        box.appendChild(d);
+        while (box.children.length > 2) box.removeChild(box.firstChild);
+        if (!now) requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('show'); }); });
+      };
+      var idxAt = function (t) { var k = -1; for (var j = 0; j < A.length; j++) if (t >= A[j][2]) k = j; return k; };
+      var evFor = function (k) { return k < 0 ? -1 : Math.min(evs.length - 1, Math.floor((k + 1) * evs.length / A.length)); };
+      var renderTo = function (t) {
+        var k = idxAt(t); box.innerHTML = '';
+        for (var j = Math.max(0, k - 1); j <= k; j++) line(A[j], true);
+        shown = k; stackTo(evFor(k));
+      };
+      var paint = function () {
+        var t = pending !== null ? pending : au.currentTime, r = Math.min(1, t / D());
+        seekf.style.width = (r * 100) + '%';
+        timerEl.textContent = fmtT(t);
+        seek.setAttribute('aria-valuenow', Math.floor(t));
+      };
+      var frame = function () { paint(); if (!au.paused) raf = requestAnimationFrame(frame); };
+      var setBtn = function () {
+        pbtn.innerHTML = au.paused ? '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+        pbtn.setAttribute('aria-label', au.paused ? 'Hear the call' : 'Pause');
+        wave.classList.toggle('idle', au.paused);
+      };
+      var enterAudio = function () {
+        clearTimeout(backT);
+        card.classList.add('heard');
+        if (mode === 'audio') return;
+        mode = 'audio'; gen++; clearInterval(tick); if (cancel) cancel();
+        card.classList.add('audio'); sub.textContent = 'Calling Michael';
+        box.innerHTML = ''; shown = -1; stackTo(-1);
+      };
+      var seekTo = function (t) {
+        t = Math.max(0, Math.min(D() - 0.2, t));
+        if (au.readyState < 1) { if (pending === null) au.load(); pending = t; } else { pending = null; au.currentTime = t; }
+        renderTo(t); paint();
+      };
+      au.addEventListener('loadedmetadata', function () { if (pending !== null) { au.currentTime = pending; pending = null; } });
+      var playNow = function () { enterAudio(); if (au.ended) seekTo(0); var p = au.play(); if (p && p.catch) p.catch(function () {}); };
+      pbtn.addEventListener('click', function () { if (mode === 'audio' && !au.paused) au.pause(); else playNow(); });
+      au.addEventListener('play', function () { setBtn(); cancelAnimationFrame(raf); frame(); });
+      au.addEventListener('pause', setBtn);
+      au.addEventListener('timeupdate', function () {
+        if (mode !== 'audio' || pending !== null) return;
+        paint();
+        var k = idxAt(au.currentTime);
+        if (k < shown - 1 || k > shown + 2) { renderTo(au.currentTime); return; }
+        while (shown < k) { shown++; line(A[shown], false); }
+        stackTo(evFor(shown));
+      });
+      au.addEventListener('ended', function () {
+        setBtn(); paint();
+        backT = setTimeout(function () {
+          if (!au.paused) return;
+          mode = 'demo'; card.classList.remove('audio'); sub.textContent = subDemo;
+          seekf.style.width = '0'; au.currentTime = 0;
+          if (heroRun) loopHero();
+        }, 5000);
+      });
+      var drag = false, wasPlaying = false;
+      var ratio = function (e) { var r = seek.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
+      seek.addEventListener('pointerdown', function (e) {
+        e.preventDefault(); drag = true; wasPlaying = mode !== 'audio' || !au.paused || au.ended;
+        enterAudio(); if (seek.setPointerCapture) seek.setPointerCapture(e.pointerId);
+        au.pause(); seekTo(ratio(e) * D());
+      });
+      seek.addEventListener('pointermove', function (e) { if (drag) seekTo(ratio(e) * D()); });
+      var release = function () { if (!drag) return; drag = false; if (wasPlaying) { var p = au.play(); if (p && p.catch) p.catch(function () {}); } };
+      seek.addEventListener('pointerup', release); seek.addEventListener('pointercancel', release);
+      seek.addEventListener('keydown', function (e) {
+        var step = e.key === 'ArrowRight' ? 5 : e.key === 'ArrowLeft' ? -5 : 0;
+        if (!step) return; e.preventDefault(); enterAudio(); seekTo((pending !== null ? pending : au.currentTime) + step);
+      });
+      $$('[data-hcta], a[href$="#listen"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          var r = hero.getBoundingClientRect();
+          if (r.top < 0 || r.bottom > window.innerHeight) hero.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+          playNow();
+        });
+      });
+    }
   }
 
   // PROCESS TABS
