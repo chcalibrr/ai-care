@@ -25,7 +25,7 @@ function aicc_solution_groups() {
     return [
         'between'  => ['title' => 'Care between visits', 'icon' => 'route', 'desc' => 'Monthly check-ins that keep patients on their plan'],
         'access'   => ['title' => 'Access and scheduling', 'icon' => 'clipboard', 'desc' => 'Fewer missed visits and a lighter front desk'],
-        'medicare' => ['title' => 'Medicare care programs', 'icon' => 'receipt', 'desc' => 'Where APCM sits next to CCM, TCM and RPM'],
+        'medicare' => ['title' => 'Medicare programs and handoffs', 'icon' => 'receipt', 'desc' => 'Discharges, referrals, and where APCM sits next to CCM, TCM and RPM'],
     ];
 }
 
@@ -175,7 +175,7 @@ function aicc_pages() {
             'desc' => 'Up to half of specialist referrals are never completed. An AI care coordinator like Orvec Health calls each referred patient within hours, books the visit and reports back to the referring practice.',
             'label' => 'Referral follow-up',
             'answer' => 'Up to half of referrals to specialists are never completed. An AI care coordinator like Orvec Health calls every referred patient within hours, answers their questions, books the appointment and tells the referring practice it happened.',
-            'order' => 50, 'parent' => 'solutions', 'moved_from' => 'referral-follow-up', 'group' => 'between', 'nav' => 'programs', 'blurb' => 'Call every referred patient within hours',
+            'order' => 50, 'parent' => 'solutions', 'moved_from' => 'referral-follow-up', 'group' => 'medicare', 'nav' => 'programs', 'blurb' => 'Call every referred patient within hours',
         ],
         'solutions/patient-scheduling' => [
             'title' => 'Patient Scheduling',
