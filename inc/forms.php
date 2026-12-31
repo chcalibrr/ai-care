@@ -77,9 +77,11 @@ function aicc_handle_demo() {
     wp_insert_post(['post_type' => 'aicc_lead', 'post_status' => 'private', 'post_title' => $f['practice'] . ' — ' . $f['name'], 'post_content' => $body]);
     wp_mail(get_option('admin_email'), 'New demo request: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>', 'Bcc: gary.g@orvec.ai']);
     aicc_hubspot_submit($f, $back);
-    $token = wp_generate_password(20, false);
+    $token = strtolower(wp_generate_password(20, false));
     set_transient('aicc_bk_' . $token, $f, HOUR_IN_SECONDS);
-    wp_safe_redirect(add_query_arg(['sent' => '1', 'bk' => $token], $back) . '#demo'); exit;
+    // Drop the page's own query (utm_* is already in the CRM): the host cache serves utm_ URLs from cache.
+    $clean = strtok($back, '?#');
+    wp_safe_redirect(add_query_arg(['sent' => '1', 'bk' => $token], $clean) . '#demo'); exit;
 }
 /**
  * Demo requests also go to the CRM (form submission API, server side, no tracking code on the page),
