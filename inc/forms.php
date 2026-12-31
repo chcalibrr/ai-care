@@ -71,7 +71,7 @@ function aicc_handle_demo() {
     foreach ($f as $k => $v) $body .= ucfirst($k) . ': ' . $v . "\n";
     $body .= 'Page: ' . esc_url_raw($back) . "\n";
     wp_insert_post(['post_type' => 'aicc_lead', 'post_status' => 'private', 'post_title' => $f['practice'] . ' — ' . $f['name'], 'post_content' => $body]);
-    wp_mail(get_option('admin_email'), 'New demo request: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>']);
+    wp_mail(get_option('admin_email'), 'New demo request: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>', 'Bcc: gary.g@orvec.ai']);
     wp_safe_redirect(add_query_arg('sent', '1', $back) . '#demo'); exit;
 }
 add_action('admin_post_nopriv_aicc_demo', 'aicc_handle_demo');
@@ -134,7 +134,7 @@ function aicc_handle_giveaway() {
     foreach ($f as $k => $v) $body .= ucfirst($k) . ': ' . $v . "\n";
     $body .= 'Page: ' . esc_url_raw($back) . "\n";
     wp_insert_post(['post_type' => 'aicc_lead', 'post_status' => 'private', 'post_title' => 'Giveaway: ' . $f['pack'] . ' — ' . $f['practice'] . ' — ' . $f['name'], 'post_content' => $body]);
-    wp_mail(get_option('admin_email'), 'New giveaway download: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>']);
+    wp_mail(get_option('admin_email'), 'New giveaway download: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>', 'Bcc: gary.g@orvec.ai']);
     wp_safe_redirect(add_query_arg('got', '1', $back) . '#get'); exit;
 }
 add_action('admin_post_nopriv_aicc_giveaway', 'aicc_handle_giveaway');
