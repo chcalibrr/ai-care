@@ -176,6 +176,9 @@ function aicc_schema() {
             }
             if ($items) $graph[] = ['@type' => 'ItemList', 'name' => get_the_title(), 'itemListElement' => $items];
         }
+        if (!aicc_is_feeder() && is_page() && $post->post_parent) {
+            $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => get_the_title($post->post_parent), 'item' => get_permalink($post->post_parent)];
+        }
         if (is_singular('post')) {
             $crumbs[] = ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => get_permalink((int) get_option('page_for_posts'))];
             $graph[] = [

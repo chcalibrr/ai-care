@@ -12,6 +12,15 @@ function aicc_install() {
         $file = $dir . $slug . '.html';
         $content = file_exists($file) ? file_get_contents($file) : '';
         $existing = get_page_by_path($slug === 'home' ? 'home' : $slug);
+        // A page that moved (e.g. /patient-scheduling/ to /solutions/patient-scheduling/): re-home the old page so
+        // its edits and ID are kept. aicc_moved_redirects() sends the old URL to the new one.
+        if (!$existing && !empty($p['moved_from']) && !empty($ids[$p['parent'] ?? ''])) {
+            $old = get_page_by_path($p['moved_from']);
+            if ($old && (int) $old->post_parent === 0) {
+                wp_update_post(['ID' => $old->ID, 'post_parent' => $ids[$p['parent']], 'post_name' => basename($slug)]);
+                $existing = get_post($old->ID);
+            }
+        }
         if ($existing) {
             $id = $existing->ID;
             $last = get_post_meta($id, '_aicc_hash', true);
@@ -125,6 +134,24 @@ function aicc_install_posts() {
         }
     }
 }
+
+/** Old URL path => new manifest key, for every page that moved. */
+function aicc_moved_pages() {
+    $out = [];
+    foreach (aicc_pages() as $slug => $p) if (!empty($p['moved_from'])) $out[$p['moved_from']] = $slug;
+    return $out;
+}
+
+// 301 the old top-level URLs (and anything under them) to their new home. Runs before WordPress guesses a page.
+add_action('template_redirect', function () {
+    if (aicc_is_feeder() || !is_404()) return;
+    $path = trim((string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH), '/');
+    $moved = aicc_moved_pages();
+    if (!isset($moved[$path])) return;
+    $qs = (string) parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY);
+    wp_safe_redirect(home_url('/' . $moved[$path] . '/') . ($qs !== '' ? '?' . $qs : ''), 301);
+    exit;
+}, 1);
 
 add_action('after_switch_theme', 'aicc_install');
 add_action('wp_loaded', function () {

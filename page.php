@@ -9,7 +9,7 @@ while (have_posts()): the_post();
 <section class="page-hero dotted">
   <span class="blob b2" style="opacity:.4"></span>
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <span><?php the_title(); ?></span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="<?php echo esc_url(home_url('/')); ?>">Home</a> / <?php $aicc_par = wp_get_post_parent_id($id); if ($aicc_par): ?><a href="<?php echo esc_url(get_permalink($aicc_par)); ?>"><?php echo esc_html(get_the_title($aicc_par)); ?></a> / <?php endif; ?><span><?php the_title(); ?></span></nav>
     <?php if ($label): ?><span class="label"><?php echo esc_html($label); ?></span><?php endif; ?>
     <h1><?php echo esc_html($h1); ?></h1>
     <?php if ($answer): ?><div class="answer"><?php echo esc_html($answer); ?></div><?php endif; ?>

@@ -8,8 +8,9 @@
         <p style="margin-top:16px">More APCM revenue, fully automated. We enroll your eligible Medicare patients and check in with every one of them, every month.</p>
       </div>
       <div>
-        <h4>Programs</h4>
+        <h4>Solutions</h4>
         <ul>
+          <li><a href="<?php echo esc_url(aicc_url('solutions')); ?>">All solutions</a></li>
           <?php foreach (aicc_pages() as $slug => $p): if (($p['nav'] ?? '') !== 'programs') continue; ?>
             <li><a href="<?php echo esc_url(aicc_url($slug)); ?>"><?php echo esc_html($p['title']); ?></a></li>
           <?php endforeach; ?>

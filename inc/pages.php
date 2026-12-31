@@ -20,6 +20,22 @@ function aicc_home_faqs() {
     ];
 }
 
+/** Solution groups for the menu, footer and /solutions/ hub, in display order. */
+function aicc_solution_groups() {
+    return [
+        'between'  => ['title' => 'Care between visits', 'icon' => 'route', 'desc' => 'Monthly check-ins that keep patients on their plan'],
+        'access'   => ['title' => 'Access and scheduling', 'icon' => 'clipboard', 'desc' => 'Fewer missed visits and a lighter front desk'],
+        'medicare' => ['title' => 'Medicare care programs', 'icon' => 'receipt', 'desc' => 'Where APCM sits next to CCM, TCM and RPM'],
+    ];
+}
+
+/** Manifest entries in one solution group, in menu order. */
+function aicc_solutions_in($group) {
+    $out = array_filter(aicc_pages(), function ($p) use ($group) { return ($p['group'] ?? '') === $group; });
+    uasort($out, function ($a, $b) { return ($a['order'] ?? 0) <=> ($b['order'] ?? 0); });
+    return $out;
+}
+
 function aicc_pages() {
     if (aicc_is_feeder()) return aicc_feeder_pages();
     return [
@@ -65,77 +81,119 @@ function aicc_pages() {
             'answer' => 'Yes, there are AI vendors for APCM. They range from care management software with AI features to outsourced services and voice AI. Orvec Health is a voice AI that enrolls Medicare patients by phone with recorded consent, checks in every month, escalates red flags to your clinicians and hands billing a report for G0556, G0557 and G0558.',
             'order' => 14, 'guide' => true,
         ],
-        'medication-adherence' => [
+        'solutions' => [
+            'title' => 'Solutions',
+            'h1' => 'AI care programs for primary care practices',
+            'seo_title' => 'AI Care Coordinator Solutions for Primary Care | Orvec Health',
+            'desc' => 'Orvec Health runs APCM end to end, plus care plan adherence, care gaps, scheduling, visit confirmations, wellness visits, intake, post-discharge and referral calls.',
+            'label' => 'Solutions',
+            'answer' => 'Orvec Health is the AI care coordinator operating system for primary care practices. It runs personalized AI care programs that deliver outcomes, and its AI care coordinators specialize in running APCM end to end. Most practices start with APCM and add the programs below on the same patient relationship.',
+            'order' => 9,
+        ],
+        'solutions/care-plan-adherence' => [
+            'title' => 'Care Plan Adherence', 'h1' => 'Care plan adherence check-ins for primary care practices',
+            'seo_title' => 'Care Plan Adherence Check-ins | Orvec Health',
+            'desc' => 'Monthly calls that check each patient against their care plan, collect home readings, note barriers and update the record for clinician review.',
+            'label' => 'Care plans',
+            'answer' => 'Orvec Health calls each enrolled patient every month to check progress on the care plan their clinician set, from medications and home readings to diet goals, labs and specialist visits, notes what is getting in the way, updates the care plan record for clinician review and sends anything clinical to your staff.',
+            'order' => 22, 'nav' => 'programs', 'group' => 'between', 'blurb' => 'Monthly check-ins on the care plan', 'parent' => 'solutions',
+        ],
+        'solutions/care-gap-closure' => [
+            'title' => 'Care Gap Closure', 'h1' => 'Care gap closure calls for primary care practices',
+            'seo_title' => 'Care Gap Closure for Primary Care | Orvec Health',
+            'desc' => 'Calls every patient on your care-gap list, explains overdue screenings and checks in plain words, books the visit or test and logs every outcome.',
+            'label' => 'Care gaps',
+            'answer' => 'Orvec Health calls every patient on your practice\'s care-gap list, explains which screening, test or vaccine is due in plain words, books the visit or test, arranges home test kits your clinicians approve, and logs every outcome, including refusals, so your team can see what closed.',
+            'order' => 24, 'nav' => 'programs', 'group' => 'between', 'blurb' => 'Overdue screenings, booked and logged', 'parent' => 'solutions',
+        ],
+        'solutions/annual-wellness-visits' => [
+            'title' => 'Annual Wellness Visits',
+            'h1' => 'Annual wellness visit outreach that books and preps every visit',
+            'seo_title' => 'Annual Wellness Visit Outreach | Orvec Health',
+            'desc' => 'Find Medicare patients due for a wellness visit, call to book them, collect the health risk assessment ahead and follow up on the prevention plan.',
+            'label' => 'Wellness visits',
+            'answer' => 'Orvec Health finds Medicare patients who are due for an annual wellness visit (G0438 or G0439), calls to book them, collects the health risk assessment by phone before the visit, confirms the appointment and follows up on the screenings in the prevention plan, with anything clinical going to your staff.',
+            'order' => 56, 'nav' => 'programs', 'group' => 'access', 'blurb' => 'Book and prep Medicare wellness visits', 'parent' => 'solutions',
+        ],
+        'solutions/patient-intake' => [
+            'title' => 'Patient Intake', 'h1' => 'AI new-patient intake and pre-visit calls for primary care',
+            'seo_title' => 'AI Patient Intake for Primary Care | Orvec Health',
+            'desc' => 'Welcome calls, demographics, insurance, medications, allergies and history collected by phone or text before the first visit, and the visit booked.',
+            'label' => 'Patient intake',
+            'answer' => 'An AI care coordinator like Orvec Health calls or texts new patients before their first visit to collect demographics, insurance, medications, allergies and history, start the prior records request, explain what to bring and book the visit, and hands anything clinical to your staff.',
+            'order' => 58, 'nav' => 'programs', 'group' => 'access', 'blurb' => 'New-patient intake and pre-visit calls', 'parent' => 'solutions',
+        ],
+        'solutions/medication-adherence' => [
             'title' => 'Medication Adherence',
             'h1' => 'Keep patients on their medications between visits',
             'seo_title' => 'Medication Adherence Calls with Orvec Health, the AI Care Coordinator',
             'desc' => 'Monthly medication adherence check-ins for every chronic patient: missed refills, side effects and stopped medications caught early, with anything clinical sent to your team.',
             'label' => 'Medication adherence',
             'answer' => 'About one in five new prescriptions is never filled and about half of filled ones are not taken as prescribed. An AI care coordinator like Orvec Health calls every patient each month to check medications and refills, handles routine requests and sends side effects or stopped medications to your clinicians.',
-            'order' => 16, 'nav' => 'programs', 'blurb' => 'Monthly medication and refill check-ins',
+            'order' => 16, 'parent' => 'solutions', 'moved_from' => 'medication-adherence', 'group' => 'between', 'nav' => 'programs', 'blurb' => 'Monthly medication and refill check-ins',
         ],
-        'glp-1-programs' => [
+        'solutions/glp-1-programs' => [
             'title' => 'GLP-1 Programs',
             'h1' => 'Keep GLP-1 patients on treatment past the first months',
             'seo_title' => 'GLP-1 Adherence and Follow-up Calls with Orvec Health',
             'desc' => 'Most patients stop GLP-1s within a year. Orvec Health checks in after each dose change, keeps refills and prior authorizations moving and escalates side effects to your prescribers.',
             'label' => 'GLP-1 programs',
             'answer' => 'Most patients stop GLP-1 medications within a year: 46.5% of patients with type 2 diabetes and 64.8% without it in a 2025 JAMA Network Open study. An AI care coordinator like Orvec Health checks in after each dose change, flags refill and prior authorization gaps and sends side effects to your prescribers, for practices and telehealth programs.',
-            'order' => 17, 'nav' => 'programs', 'blurb' => 'Dose-change check-ins, refills, practices and telehealth',
+            'order' => 17, 'parent' => 'solutions', 'moved_from' => 'glp-1-programs', 'group' => 'between', 'nav' => 'programs', 'blurb' => 'Dose-change check-ins, refills, practices and telehealth',
         ],
-        'chronic-care-management' => [
+        'solutions/chronic-care-management' => [
             'title' => 'Chronic Care Management',
             'h1' => 'Chronic care management, and why we run APCM instead',
             'seo_title' => 'CCM vs APCM: Why AI Calls Don\'t Count Toward CCM Minutes',
             'desc' => 'CCM pays for minutes of clinical staff time, so AI calls don\'t add billable CCM time. How CCM works, how APCM differs, and how practices move CCM patients to APCM.',
             'label' => 'Chronic Care Management (CCM)',
             'answer' => 'CCM pays for clinical staff or practitioner time spent managing patients with two or more chronic conditions, starting at 20 minutes a month for code 99490. Time spent by software is not clinical staff time, so an AI call does not add CCM minutes. APCM has no time requirement, which is why we automate APCM.',
-            'order' => 20, 'nav' => 'programs', 'blurb' => 'Why AI calls don\'t add CCM minutes',
+            'order' => 20, 'parent' => 'solutions', 'moved_from' => 'chronic-care-management', 'group' => 'medicare', 'nav' => 'programs', 'blurb' => 'Why AI calls don\'t add CCM minutes',
         ],
-        'transitional-care-management' => [
+        'solutions/transitional-care-management' => [
             'title' => 'Transitional Care Management',
             'h1' => 'Reach every discharged patient within two business days',
             'seo_title' => 'Transitional Care Management (TCM): AI Post-Discharge Calls',
             'desc' => 'Make the TCM interactive contact within two business days of discharge for every patient, book the follow-up visit and document it for 99495 or 99496.',
             'label' => 'Transitional Care Management (TCM)',
             'answer' => 'TCM requires an interactive contact with the patient within two business days of discharge and a face-to-face visit within 7 or 14 days. An AI care coordinator like Orvec Health can call every discharged patient on time, check medications and symptoms, and book the visit.',
-            'order' => 30, 'nav' => 'programs', 'blurb' => 'Two-business-day calls, 99495 and 99496',
+            'order' => 30, 'parent' => 'solutions', 'moved_from' => 'transitional-care-management', 'group' => 'medicare', 'nav' => 'programs', 'blurb' => 'Two-business-day calls, 99495 and 99496',
         ],
-        'remote-patient-monitoring' => [
+        'solutions/remote-patient-monitoring' => [
             'title' => 'Remote Patient Monitoring',
             'h1' => 'Keep RPM patients engaged and their readings coming in',
             'seo_title' => 'Remote Patient Monitoring Platform: RPM Engagement with Orvec Health',
             'desc' => 'Use an AI care coordinator like Orvec Health to keep remote patient monitoring patients sending readings, follow up on missed days and flag out-of-range values to your team.',
             'label' => 'Remote Patient Monitoring (RPM)',
             'answer' => 'RPM only pays when patients keep sending readings and someone follows up on them. An AI care coordinator like Orvec Health calls or texts patients who stop sending data, checks in on out-of-range readings and routes anything clinical to your team.',
-            'order' => 40, 'nav' => 'programs', 'blurb' => 'Adherence calls and reading follow-up',
+            'order' => 40, 'parent' => 'solutions', 'moved_from' => 'remote-patient-monitoring', 'group' => 'medicare', 'nav' => 'programs', 'blurb' => 'Adherence calls and reading follow-up',
         ],
-        'referral-follow-up' => [
+        'solutions/referral-follow-up' => [
             'title' => 'Referral Follow-up',
             'h1' => 'Turn every referral into a booked appointment',
             'seo_title' => 'Referral Follow-up with Orvec Health, the AI Care Coordinator',
             'desc' => 'Up to half of specialist referrals are never completed. An AI care coordinator like Orvec Health calls each referred patient within hours, books the visit and reports back to the referring practice.',
             'label' => 'Referral follow-up',
             'answer' => 'Up to half of referrals to specialists are never completed. An AI care coordinator like Orvec Health calls every referred patient within hours, answers their questions, books the appointment and tells the referring practice it happened.',
-            'order' => 50, 'nav' => 'programs', 'blurb' => 'Call every referred patient within hours',
+            'order' => 50, 'parent' => 'solutions', 'moved_from' => 'referral-follow-up', 'group' => 'between', 'nav' => 'programs', 'blurb' => 'Call every referred patient within hours',
         ],
-        'patient-scheduling' => [
+        'solutions/patient-scheduling' => [
             'title' => 'Patient Scheduling',
             'h1' => 'AI patient scheduling for primary care practices',
             'seo_title' => 'AI Patient Scheduling for Primary Care | Orvec Health',
             'desc' => 'Booking, rescheduling, recalls for overdue visits, follow-ups after discharge and refilled cancellations, handled by phone and text, any time.',
             'label' => 'Scheduling',
             'answer' => 'An AI care coordinator like Orvec Health takes booking, rescheduling and cancellation calls and texts at any hour, calls patients who are overdue for wellness or chronic care visits, books follow-ups after discharges and referrals, and refills cancelled slots from your wait list, all under rules your team sets.',
-            'order' => 52, 'nav' => 'programs', 'blurb' => 'Booking, recalls and refilled slots',
+            'order' => 52, 'parent' => 'solutions', 'moved_from' => 'patient-scheduling', 'group' => 'access', 'nav' => 'programs', 'blurb' => 'Booking, recalls and refilled slots',
         ],
-        'appointment-reminders' => [
+        'solutions/appointment-reminders' => [
             'title' => 'Appointment Confirmations',
             'h1' => 'Appointment confirmation calls that cut no-shows',
             'seo_title' => 'Appointment Confirmation Calls for Primary Care | Orvec Health',
             'desc' => 'Two reminders for every visit, two-way calls to patients likely to miss, same-day rebooking after a no-show and cancelled slots refilled.',
             'label' => 'Visit confirmations',
             'answer' => 'Two reminders, about three days and one day before a visit, cut missed visits more than one, but about one in five high-risk patients still misses. Orvec Health sends both reminders, calls the patients likely to miss a week ahead, rebooks on the spot and calls every no-show the same day.',
-            'order' => 54, 'nav' => 'programs', 'blurb' => 'Two-way confirmations and no-show calls',
+            'order' => 54, 'parent' => 'solutions', 'moved_from' => 'appointment-reminders', 'group' => 'access', 'nav' => 'programs', 'blurb' => 'Two-way confirmations and no-show calls',
         ],
         'patient-care-coordination' => [
             'title' => 'Patient Care Coordination',

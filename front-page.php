@@ -246,7 +246,7 @@ foreach (array_merge($e, $e) as $x) echo '<img src="' . esc_url(get_theme_file_u
 
 <section class="section-tight beyond">
   <div class="wrap">
-    <p class="lead reveal">APCM is where most practices start. The same coordinator runs the rest of the patient relationship between visits: <a href="<?php echo esc_url(aicc_url('medication-adherence')); ?>">medication adherence</a>, <a href="<?php echo esc_url(aicc_url('glp-1-programs')); ?>">GLP-1 follow-up</a>, <a href="<?php echo esc_url(aicc_url('transitional-care-management')); ?>">post-discharge calls</a> and <a href="<?php echo esc_url(aicc_url('referral-follow-up')); ?>">referrals</a>.</p>
+    <p class="lead reveal">APCM is where most practices start. The same coordinator runs the rest of the patient relationship between visits: <a href="<?php echo esc_url(aicc_url('solutions/care-plan-adherence')); ?>">care plan adherence</a>, <a href="<?php echo esc_url(aicc_url('solutions/care-gap-closure')); ?>">care gaps</a>, <a href="<?php echo esc_url(aicc_url('solutions/medication-adherence')); ?>">medications</a>, <a href="<?php echo esc_url(aicc_url('solutions/transitional-care-management')); ?>">post-discharge calls</a>, <a href="<?php echo esc_url(aicc_url('solutions/patient-scheduling')); ?>">scheduling</a> and <a href="<?php echo esc_url(aicc_url('solutions/annual-wellness-visits')); ?>">wellness visits</a>. <a href="<?php echo esc_url(aicc_url('solutions')); ?>">See all solutions</a>.</p>
   </div>
 </section>
 
