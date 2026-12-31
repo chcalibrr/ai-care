@@ -71,6 +71,16 @@ function aicc_feeder_pages() {
             'blurb' => 'Who qualifies, codes and same-month rules',
             'order' => 20, 'guide' => true, 'topic' => 'programs',
         ],
+        'care-coordination-technology' => [
+            'title' => 'Care coordination technology',
+            'h1' => 'Care coordination technology: what it is, the main tools and how they fit together',
+            'seo_title' => 'What Is Care Coordination Technology? Tools and Standards',
+            'desc' => 'What care coordination technology is: EHR care management modules, HIE and ADT alerts, referral tracking, population health platforms, RPM, outreach tools and AI care coordinators.',
+            'label' => 'Care coordination',
+            'answer' => 'Care coordination technology is the software that moves patient information between care settings and turns follow-up into assigned, documented work: EHR care management modules, health information exchange and hospital discharge alerts, referral tracking, population health platforms, remote monitoring, patient outreach tools and AI care coordinators. Most primary care practices use several of these together, connected to the EHR.',
+            'blurb' => 'The main tools, standards and how to choose',
+            'order' => 30, 'guide' => true, 'topic' => 'choosing',
+        ],
         'privacy-policy' => [
             'title' => 'Privacy Policy',
             'h1' => 'Privacy policy',

@@ -1,0 +1,71 @@
+<h2 id="definition">What care coordination technology means</h2>
+<p>Care coordination is the organized work of making sure everyone involved in a patient's care, including the patient, has the information they need and knows what happens next. AHRQ defines it as deliberately organizing patient care activities and sharing information among all the participants concerned with a patient's care.</p>
+<p>Care coordination technology is the software that carries that work. It moves information between settings (a hospital discharge reaching the primary care office), keeps a shared care plan, turns follow-up into assigned tasks, and reaches the patient between visits. AHRQ's Care Coordination Measures Atlas calls this "health IT-enabled coordination" and treats it as one of the main ways coordination happens, next to teamwork, the health care home, care management and medication management. It defines it as using tools such as electronic records, patient portals or databases to pass information about patients between care teams and organizations, or to keep it over time.</p>
+<p>No single product does all of it. In a primary care practice, care coordination technology is usually a stack of five or six tools, some built into the EHR and some separate.</p>
+
+<h2 id="types">The main types of care coordination technology</h2>
+<table><thead><tr><th>Tool</th><th>What it does</th><th>Example of the work it carries</th></tr></thead><tbody>
+<tr><td><strong>EHR care management module</strong></td><td>Holds the problem list, the care plan and time or service logs inside the record</td><td>The electronic care plan CCM requires; monthly APCM documentation</td></tr>
+<tr><td><strong>Health information exchange (HIE) and event notifications</strong></td><td>Sends admission, discharge and transfer (ADT) alerts and records between organizations</td><td>Knowing a patient was discharged yesterday so the TCM call goes out in time</td></tr>
+<tr><td><strong>Referral management</strong></td><td>Tracks a referral from order to scheduled visit to the specialist's note coming back</td><td>Catching a referral that was never scheduled or a canceled specialist visit</td></tr>
+<tr><td><strong>Care coordination or population health platform</strong></td><td>Pulls patients from claims and EHR data, sorts them by risk, assigns tasks to the team</td><td>A worklist of patients with open care gaps or no contact this month</td></tr>
+<tr><td><strong>Remote patient monitoring</strong></td><td>Collects readings (blood pressure, glucose, weight) from home devices and flags out-of-range values</td><td>An alert when a heart failure patient gains weight over three days</td></tr>
+<tr><td><strong>Patient outreach and engagement</strong></td><td>Texts, portal messages, automated reminders and calls to patients</td><td>Appointment reminders, wellness visit recalls, monthly check-ins</td></tr>
+<tr><td><strong>AI care coordinator</strong></td><td>Holds the conversations itself by phone or text, follows a care plan, documents the contact and hands clinical issues to staff</td><td>Monthly check-in calls for a care management program, post-discharge calls, referral follow-up</td></tr>
+</tbody></table>
+<p>The first six tools mostly organize information and tasks for staff. An AI care coordinator is newer: it does part of the outreach work itself, so the practice is not limited by how many calls its staff can make. The <a href="/">guide to AI care coordinators</a> covers what it does and what stays with clinicians.</p>
+
+<h2 id="how-it-works">How the pieces work together</h2>
+<p>Most care coordination platforms describe the same four building blocks. Whatever the product, these are the jobs to check for.</p>
+<ol class="page-steps">
+<li><strong>Collect the data.</strong> Diagnoses, medications, visits, claims and hospital events come in from the EHR, the HIE and payers.</li>
+<li><strong>Sort the patients.</strong> Risk stratification picks who needs attention first: recent discharges, uncontrolled conditions, missed screenings, no contact this month.</li>
+<li><strong>Turn it into work.</strong> Each need becomes a task with an owner and a due date, such as a call within two business days of discharge.</li>
+<li><strong>Close the loop.</strong> The outcome is documented back in the record, the patient and other clinicians are told what changed, and anything clinical goes to the right person.</li>
+</ol>
+<p>The weak point is usually the handoff between organizations. A qualitative study of U.S. clinicians found that missing interoperability created coordination gaps at almost every transition, from discharges to referrals. Hospitals have improved: in 2023, 70% of U.S. non-federal acute care hospitals sent, received, found and integrated patient data electronically at least sometimes, but only 43% did all four routinely.</p>
+
+<h2 id="standards">Standards and rules behind it</h2>
+<table><thead><tr><th>Standard or rule</th><th>What it means for a practice</th></tr></thead><tbody>
+<tr><td><strong>HL7 v2 and FHIR</strong></td><td>The message formats most tools use to exchange data with the EHR. Ask any vendor which one they use with your EHR.</td></tr>
+<tr><td><strong>Direct secure messaging</strong></td><td>Encrypted, email-like messages between providers, often used for referrals and discharge summaries.</td></tr>
+<tr><td><strong>Hospital event notifications (CMS Conditions of Participation)</strong></td><td>Since May 2021, Medicare hospitals must send electronic notifications of admission, discharge or transfer to the patient's established primary care practitioner when the patient agrees. Practices still need a way to receive and act on them.</td></tr>
+<tr><td><strong>Certified EHR technology</strong></td><td>CCM requires the care plan to be kept in certified EHR technology. APCM uses similar care plan expectations.</td></tr>
+<tr><td><strong>TEFCA</strong></td><td>The national framework connecting health information networks, live since December 2023, which makes finding records across networks easier.</td></tr>
+<tr><td><strong>HIPAA</strong></td><td>Any vendor that handles patient data needs a business associate agreement (BAA) with the practice.</td></tr>
+</tbody></table>
+
+<h2 id="medicare">Where it meets Medicare care management</h2>
+<p>Medicare pays primary care for coordination work done between visits, and the technology is what makes that work trackable and billable. Advanced Primary Care Management (APCM, G0556 to G0558) pays a monthly amount for patients whose practitioner runs their primary care. Chronic Care Management (CCM) and Transitional Care Management (TCM) pay for time-based care management and the follow-up after a hospital stay. Remote patient monitoring pays for device readings and the review of them. The <a href="/apcm-vs-ccm-vs-pcm/">APCM vs CCM vs PCM guide</a> compares who qualifies and how each is billed.</p>
+<p>Each program needs records the technology has to keep: consent, an electronic care plan, contacts made each month, and for TCM a dated contact within two business days of discharge (see <a href="/blog/tcm-two-business-day-contact/">how to make the TCM two-day contact</a>).</p>
+
+<h2 id="choosing">How to choose care coordination technology</h2>
+<p>Start from the work that is not getting done today, not from a feature list.</p>
+<ul>
+<li><strong>Which patients get no contact between visits?</strong> If it is most of them, outreach capacity is the gap, and a tool that only organizes tasks will not fix it.</li>
+<li><strong>How does it connect to your EHR?</strong> Read and write, or read only? Does documentation land in the chart, or in a separate system someone has to copy from?</li>
+<li><strong>Does it receive hospital ADT alerts?</strong> TCM and post-discharge follow-up depend on knowing about the discharge the same or next day.</li>
+<li><strong>What does it hand to staff, and how?</strong> Clinical questions, medication changes and urgent symptoms need a clear route to a nurse or practitioner.</li>
+<li><strong>Who does the work?</strong> Software your staff runs, an outsourced nurse team, or an AI care coordinator that makes the calls. Many practices combine them.</li>
+<li><strong>Compliance basics:</strong> a signed BAA, a security attestation such as SOC 2, and an audit trail for every patient contact.</li>
+</ul>
+<p>The <a href="/directory/">directory of care management vendors</a> lists AI care coordinators, care management software and outsourced teams, with the Medicare programs each names. For one example of an AI care coordinator built for primary care, see how <a href="https://orvec.ai/patient-care-coordination/">Orvec Health handles patient care coordination</a>.</p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<div class="faq">
+<details><summary>Is care coordination software the same as an EHR?</summary><div><p>No. The EHR stores the clinical record. Care coordination software organizes the work around it: who needs a call, what is overdue, which referral has not come back. Many EHRs include a care management module, and separate platforms usually connect to the EHR rather than replace it.</p></div></details>
+<details><summary>What is an example of care coordination technology?</summary><div><p>A hospital sends an electronic discharge notification to the primary care office, the care coordination platform creates a task to call the patient within two business days, the call is made and documented, and a TCM visit is booked. Each step uses a different piece of care coordination technology.</p></div></details>
+<details><summary>Do small primary care practices need separate care coordination software?</summary><div><p>Not always. A small practice can run care management from its EHR's module if it receives hospital alerts and has staff time for outreach. Separate tools usually come in when the number of eligible patients is larger than the team can reach each month.</p></div></details>
+<details><summary>How does AI fit into care coordination technology?</summary><div><p>AI is used in two ways: to sort patients and summarize records for staff, and as an AI care coordinator that makes routine patient calls itself, documents them and passes clinical issues to the care team. Clinical decisions stay with the practitioner.</p></div></details>
+<details><summary>Does Medicare require specific technology for care management billing?</summary><div><p>CCM requires certified EHR technology and an electronic care plan that can be shared with other providers. APCM has similar care plan expectations plus population-level risk stratification. Medicare does not require a particular vendor or platform.</p></div></details>
+</div>
+
+<div class="sources"><h2>Sources</h2><ol>
+<li><a href="https://www.ahrq.gov/sites/default/files/publications/files/ccm_atlas.pdf" rel="nofollow noopener" target="_blank">AHRQ: Care Coordination Measures Atlas, updated June 2014</a></li>
+<li><a href="https://www.ahrq.gov/ncepcr/care/coordination/atlas/chapter3.html" rel="nofollow noopener" target="_blank">AHRQ: Care Coordination Measurement Framework (health IT-enabled coordination)</a></li>
+<li><a href="https://healthit.gov/data/data-briefs/interoperable-exchange-patient-health-information-among-us-hospitals-2023/" rel="nofollow noopener" target="_blank">ASTP/ONC Data Brief 71: Interoperable Exchange of Patient Health Information Among U.S. Hospitals, 2023</a></li>
+<li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4841960/" rel="nofollow noopener" target="_blank">Samal et al., BMC Health Services Research: Care coordination gaps due to lack of interoperability in the United States</a></li>
+<li><a href="https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-G/part-482/subpart-C/section-482.24" rel="nofollow noopener" target="_blank">42 CFR 482.24(d): hospital electronic patient event notifications</a></li>
+<li><a href="https://www.cms.gov/medicare/payment/fee-schedules/physician-fee-schedule/care-management/chronic-care-management-services" rel="nofollow noopener" target="_blank">CMS: Chronic Care Management Services</a></li>
+<li><a href="https://www.healthit.gov/topic/interoperability/policy/trusted-exchange-framework-and-common-agreement-tefca" rel="nofollow noopener" target="_blank">ASTP/ONC: Trusted Exchange Framework and Common Agreement (TEFCA)</a></li>
+</ol></div>
