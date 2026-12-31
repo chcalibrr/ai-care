@@ -139,3 +139,16 @@ function aicc_handle_giveaway() {
 }
 add_action('admin_post_nopriv_aicc_giveaway', 'aicc_handle_giveaway');
 add_action('admin_post_aicc_giveaway', 'aicc_handle_giveaway');
+
+/**
+ * Temporary: lets the marketing owner read stored demo requests (POST, secret token, hash only here). Remove after use.
+ */
+add_action('rest_api_init', function () {
+    register_rest_route('aicc/v1', '/leads', ['methods' => 'POST', 'permission_callback' => '__return_true', 'callback' => function ($r) {
+        $t = (string) $r->get_param('token');
+        if (!hash_equals('4f3b2f6a7ffc13b24363ce310c35e268dd325cb9e82a91ea4b3af845357aaa2a', hash('sha256', $t))) return new WP_Error('no', 'no', ['status' => 403]);
+        $out = [];
+        foreach (get_posts(['post_type' => 'aicc_lead', 'post_status' => 'any', 'numberposts' => 50]) as $p) $out[] = ['date' => $p->post_date, 'title' => $p->post_title, 'body' => $p->post_content];
+        return ['admin_email' => get_option('admin_email'), 'leads' => $out];
+    }]);
+});
