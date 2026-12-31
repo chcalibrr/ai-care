@@ -257,3 +257,14 @@
     } else play();
   });
 })();
+
+/* Keep first-touch UTM values for the demo form (30 days, first visit with utm_* wins). */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search), keep = new URLSearchParams();
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { if (q.get(k)) keep.set(k, q.get(k).slice(0, 100)); });
+    if (keep.toString() && document.cookie.indexOf('aicc_utm=') === -1) {
+      document.cookie = 'aicc_utm=' + encodeURIComponent(keep.toString()) + ';path=/;max-age=2592000;samesite=lax;secure';
+    }
+  } catch (e) {}
+})();

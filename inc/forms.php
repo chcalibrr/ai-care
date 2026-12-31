@@ -17,7 +17,11 @@ function aicc_demo_form_html() {
     $sent = isset($_GET['sent']) ? sanitize_key($_GET['sent']) : '';
     ob_start();
     if ($sent === '1') {
-        echo '<div class="notice">Thanks. We got your request and will reply within one business day to book a time.</div>';
+        $pre = aicc_booking_prefill();
+        echo '<div class="notice">Thanks, we got your request. Pick a time below and the demo is booked.</div>';
+        echo '<div class="meetings-iframe-container" data-src="' . esc_url(add_query_arg(array_merge(['embed' => 'true'], $pre), AICC_BOOKING_URL)) . '"></div>';
+        echo '<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>';
+        echo '<p class="note">Can\'t find a time that works? Reply to our email and we\'ll fit you in.</p>';
         return ob_get_clean();
     }
     if ($sent === '0') echo '<div class="notice err">Something was missing. Please check the form and try again.</div>';
@@ -72,8 +76,70 @@ function aicc_handle_demo() {
     $body .= 'Page: ' . esc_url_raw($back) . "\n";
     wp_insert_post(['post_type' => 'aicc_lead', 'post_status' => 'private', 'post_title' => $f['practice'] . ' — ' . $f['name'], 'post_content' => $body]);
     wp_mail(get_option('admin_email'), 'New demo request: ' . $f['practice'], $body, ['Reply-To: ' . $f['name'] . ' <' . $f['email'] . '>', 'Bcc: gary.g@orvec.ai']);
-    wp_safe_redirect(add_query_arg('sent', '1', $back) . '#demo'); exit;
+    aicc_hubspot_submit($f, $back);
+    $token = wp_generate_password(20, false);
+    set_transient('aicc_bk_' . $token, $f, HOUR_IN_SECONDS);
+    wp_safe_redirect(add_query_arg(['sent' => '1', 'bk' => $token], $back) . '#demo'); exit;
 }
+/**
+ * Demo requests also go to the CRM (form submission API, server side, no tracking code on the page),
+ * where a workflow makes the deal. After the form, the visitor books straight into the demo calendar.
+ */
+const AICC_HS_PORTAL = '246976291';
+const AICC_HS_DEMO_FORM = '9d8e9ffa-8774-40ae-9708-8eef8bf59a6e';
+const AICC_BOOKING_URL = 'https://meetings-na2.hubspot.com/chaim-heber/orvec-health-demo';
+
+function aicc_split_name($name) {
+    $parts = preg_split('/\s+/', trim($name), 2);
+    return [$parts[0] ?? '', $parts[1] ?? ''];
+}
+
+/** First-touch UTM values: from the aicc_utm cookie (set by site.js) or the form page URL. */
+function aicc_utm_values($back) {
+    $out = [];
+    $src = [];
+    if (!empty($_COOKIE['aicc_utm'])) parse_str(wp_unslash($_COOKIE['aicc_utm']), $src);
+    $q = wp_parse_url($back, PHP_URL_QUERY);
+    $page = [];
+    if ($q) parse_str($q, $page);
+    foreach (['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'] as $k) {
+        $v = $src[$k] ?? ($page[$k] ?? '');
+        if ($v !== '') $out[$k] = sanitize_text_field($v);
+    }
+    return $out;
+}
+
+function aicc_hubspot_submit($f, $back) {
+    if (!AICC_HS_DEMO_FORM || aicc_is_feeder()) return;
+    [$first, $last] = aicc_split_name($f['name']);
+    $details = "Role: {$f['role']}\nMedicare patients: {$f['panel']}\nMost interested in: {$f['program']}\nEHR: {$f['ehr']}\nSite: " . wp_parse_url(home_url(), PHP_URL_HOST);
+    $vals = ['firstname' => $first, 'lastname' => $last, 'email' => $f['email'], 'phone' => $f['phone'], 'company' => $f['practice'],
+             'jobtitle' => $f['role'], 'state' => $f['state'], 'message' => $details] + aicc_utm_values($back);
+    $fields = [];
+    foreach ($vals as $k => $v) if ($v !== '') $fields[] = ['objectTypeId' => '0-1', 'name' => $k, 'value' => $v];
+    $ctx = ['pageUri' => esc_url_raw($back), 'pageName' => 'Book a demo'];
+    if (!empty($_COOKIE['hubspotutk'])) $ctx['hutk'] = sanitize_text_field(wp_unslash($_COOKIE['hubspotutk']));
+    $ip = $_SERVER['HTTP_CF_CONNECTING_IP'] ?? ($_SERVER['REMOTE_ADDR'] ?? '');
+    if (filter_var($ip, FILTER_VALIDATE_IP)) $ctx['ipAddress'] = $ip;
+    $res = wp_remote_post('https://api.hsforms.com/submissions/v3/integration/submit/' . AICC_HS_PORTAL . '/' . AICC_HS_DEMO_FORM, [
+        'timeout' => 8, 'headers' => ['Content-Type' => 'application/json'],
+        'body' => wp_json_encode(['fields' => $fields, 'context' => $ctx]),
+    ]);
+    $code = is_wp_error($res) ? $res->get_error_message() : wp_remote_retrieve_response_code($res);
+    if ($code !== 200) {
+        wp_mail('gary.g@orvec.ai', 'Demo request did not reach the CRM: ' . $f['practice'], 'Response: ' . $code . "\n" . (is_wp_error($res) ? '' : wp_remote_retrieve_body($res)));
+    }
+}
+
+/** Name, email and practice for the booking calendar, from the short-lived token in ?bk=. */
+function aicc_booking_prefill() {
+    $t = isset($_GET['bk']) ? sanitize_key($_GET['bk']) : '';
+    $f = $t ? get_transient('aicc_bk_' . $t) : false;
+    if (!$f) return [];
+    [$first, $last] = aicc_split_name($f['name']);
+    return array_filter(['firstName' => $first, 'lastName' => $last, 'email' => $f['email'], 'company' => $f['practice']]);
+}
+
 add_action('admin_post_nopriv_aicc_demo', 'aicc_handle_demo');
 add_action('admin_post_aicc_demo', 'aicc_handle_demo');
 
