@@ -19,7 +19,7 @@ function aicc_demo_form_html() {
     if ($sent === '1') {
         $pre = aicc_booking_prefill();
         echo '<div class="notice">Thanks, we got your request. Pick a time below and the demo is booked.</div>';
-        echo '<div class="meetings-iframe-container" data-src="' . esc_url(add_query_arg(array_merge(['embed' => 'true'], $pre), AICC_BOOKING_URL)) . '"></div>';
+        echo '<div class="meetings-iframe-container" data-src="' . esc_url(add_query_arg(array_map('rawurlencode', array_merge(['embed' => 'true'], $pre)), AICC_BOOKING_URL)) . '"></div>';
         echo '<script src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>';
         echo '<p class="note">Can\'t find a time that works? Reply to our email and we\'ll fit you in.</p>';
         return ob_get_clean();
