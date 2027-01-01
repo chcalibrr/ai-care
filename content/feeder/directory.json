@@ -75,6 +75,24 @@
       "checked": "2026-12-25"
     },
     {
+      "name": "CareTrack",
+      "url": "https://caretrack.com/",
+      "types": [
+        "team"
+      ],
+      "programs": [
+        "CCM",
+        "RPM",
+        "PCM",
+        "APCM",
+        "AWV"
+      ],
+      "summary": "Outsourced care management: its clinical team does the outreach, care planning and documentation under the practice's direction, and the practice bills Medicare.",
+      "for": "Provider groups, health systems and ACOs",
+      "source": "https://caretrack.com/solutions/principal-care-management",
+      "checked": "2027-01-01"
+    },
+    {
       "name": "ChartSpan",
       "url": "https://www.chartspan.com/",
       "types": [
@@ -113,6 +131,26 @@
       "checked": "2026-12-25"
     },
     {
+      "name": "Circle Care",
+      "url": "https://circle.healthcare/",
+      "types": [
+        "software",
+        "team"
+      ],
+      "programs": [
+        "APCM",
+        "CCM",
+        "PCM",
+        "TCM",
+        "RPM",
+        "BHI"
+      ],
+      "summary": "An AI-powered platform for care coordination, compliance and billing, plus a turnkey APCM program staffed by nurses and medical assistants.",
+      "for": "Medicare-focused primary care practices, FQHCs and health systems",
+      "source": "https://circle.healthcare/solutions/apcm/",
+      "checked": "2027-01-01"
+    },
+    {
       "name": "CoachCare",
       "url": "https://www.coachcare.com/",
       "types": [
@@ -127,6 +165,37 @@
       "for": "Physician groups and health systems",
       "source": "https://www.coachcare.com/",
       "checked": "2026-12-25"
+    },
+    {
+      "name": "Companian",
+      "url": "https://companian.health/",
+      "types": [
+        "team"
+      ],
+      "programs": [
+        "APCM",
+        "CCM",
+        "PCM",
+        "AWV"
+      ],
+      "summary": "Outsourced care management: trained Care Advocates work as part of the practice, which bills Medicare under its own NPI.",
+      "for": "Primary care practices, FQHCs and rural health clinics",
+      "source": "https://companian.health/primary-care-practices/",
+      "checked": "2027-01-01"
+    },
+    {
+      "name": "Esrun Health",
+      "url": "https://esrunhealth.com/",
+      "types": [
+        "team"
+      ],
+      "programs": [
+        "CCM"
+      ],
+      "summary": "A managed chronic care management service covering enrollment, care plans, monthly coordination and billing support; it does not sell software.",
+      "for": "Primary care and group practices",
+      "source": "https://esrunhealth.com/chronic-care-management/",
+      "checked": "2027-01-01"
     },
     {
       "name": "HealthArc",
@@ -156,10 +225,10 @@
         "ai"
       ],
       "programs": [],
-      "summary": "Generative AI agents for patient outreach, such as chronic care, readmission prevention and patients lost to follow-up. Sold to health systems, payers and pharma rather than individual practices.",
-      "for": "Health systems, payers and pharma",
+      "summary": "Voice AI agents for patient outreach, such as chronic care, lost-to-follow-up and readmission programs. Sold to health systems, payers and life sciences rather than individual practices.",
+      "for": "Health systems, payers and life sciences companies",
       "source": "https://www.hippocraticai.com/",
-      "checked": "2026-12-22"
+      "checked": "2027-01-01"
     },
     {
       "name": "MayaMD",
@@ -213,9 +282,9 @@
         "AWV"
       ],
       "summary": "Remote care software with cellular-connected devices, plus care managers who can enroll and engage patients on the practice's behalf.",
-      "for": "Primary care practices",
+      "for": "Practices, health systems, FQHCs and payers",
       "source": "https://prevounce.com/",
-      "checked": "2026-12-22"
+      "checked": "2027-01-01"
     },
     {
       "name": "Signallamp Health",
@@ -224,14 +293,12 @@
         "team"
       ],
       "programs": [
-        "CCM",
-        "TCM",
-        "RPM"
+        "CCM"
       ],
-      "summary": "Outsourced care management: its own home-based nurses work inside the practice's EHR.",
-      "for": "Practices and health systems",
+      "summary": "Outsourced chronic care management: its nurses work remotely inside the practice's EHR. The company now operates as Tellihealth.",
+      "for": "Health systems and physician groups",
       "source": "https://www.signallamphealth.com/",
-      "checked": "2026-12-22"
+      "checked": "2027-01-01"
     },
     {
       "name": "ThoroughCare",
@@ -248,9 +315,9 @@
         "AWV"
       ],
       "summary": "Care coordination software with AI features for the practice's own care team, plus advisory help with program design, training and compliance.",
-      "for": "Practices and health systems",
+      "for": "Physician groups, ACOs and health systems",
       "source": "https://www.thoroughcare.net/",
-      "checked": "2026-12-22"
+      "checked": "2027-01-01"
     },
     {
       "name": "Tile Health",
