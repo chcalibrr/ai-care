@@ -103,6 +103,16 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/how-many-patients-can-one-care-coordinator-manage' => [
+            'topic' => 'choosing',
+            'title' => 'How many patients can one care coordinator manage?',
+            'h1' => 'How many patients can one care coordinator manage?',
+            'seo_title' => 'How Many Patients Can One Care Coordinator Manage?',
+            'desc' => 'Care coordinator caseload benchmarks from AHRQ and state guides (25 to 500 patients), assigned vs active patients, and how to size CCM and APCM caseloads by time.',
+            'label' => 'Staffing',
+            'answer' => 'Published guides put one full-time care coordinator at about 50 to 150 patients when patients are complex and contact is often in person, and about 200 to 500 when most patients are moderate risk and contact is by phone. For monthly Medicare programs like CCM and APCM, divide the coordinator\'s patient hours by the time one patient-month really takes; at about 30 minutes per patient-month that is roughly 240 patients.',
+            'date' => '2026-12-31',
+        ],
         'blog/why-patients-dont-answer-calls-from-doctors-office' => [
             'topic' => 'programs',
             'title' => 'Why Medicare patients don\'t answer calls from their doctor\'s office',
