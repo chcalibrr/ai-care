@@ -195,6 +195,15 @@ function aicc_pages() {
             'answer' => 'Two reminders, about three days and one day before a visit, cut missed visits more than one, but about one in five high-risk patients still misses. Orvec Health sends both reminders, calls the patients likely to miss a week ahead, rebooks on the spot and calls every no-show the same day.',
             'order' => 54, 'parent' => 'solutions', 'moved_from' => 'appointment-reminders', 'group' => 'access', 'nav' => 'programs', 'blurb' => 'Two-way confirmations and no-show calls',
         ],
+        'every-patient' => [
+            'title' => 'Care for Every Patient',
+            'h1' => 'Care coordination for every patient, not only the sickest few',
+            'seo_title' => 'Care Coordination for Every Patient | Orvec Health',
+            'desc' => 'Most practices can only give care management to their highest-risk patients. Orvec Health runs personalized AI care programs so every eligible patient gets regular contact.',
+            'label' => 'Our approach',
+            'answer' => 'Most primary care practices can only give care management to a small share of patients, because every call takes a person: in 2019 only 3.4% of Medicare patients with two or more chronic conditions got chronic care management. Orvec Health runs personalized AI care programs so every eligible patient gets regular contact, and your team spends its time on the patients who need a person.',
+            'order' => 58, 'nav' => 'resources', 'blurb' => 'Regular care for the whole panel, not the top few',
+        ],
         'patient-care-coordination' => [
             'title' => 'Patient Care Coordination',
             'h1' => 'Patient care coordination: what it is and what a care coordinator does',
