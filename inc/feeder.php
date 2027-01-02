@@ -103,6 +103,16 @@ function aicc_feeder_pages() {
  */
 function aicc_feeder_articles() {
     return [
+        'blog/colorectal-cancer-screening-outreach-call' => [
+            'topic' => 'programs',
+            'title' => 'What to say when calling a patient about an overdue colorectal cancer screening',
+            'h1' => 'What to say when calling a patient about an overdue colorectal cancer screening',
+            'seo_title' => 'Colorectal Cancer Screening Outreach Call: What to Say',
+            'desc' => 'A step-by-step call script for patients overdue for colorectal cancer screening: opening, identity check, test options, objections, voicemail, Medicare coverage.',
+            'label' => 'Care gaps',
+            'answer' => 'Say who you are and which doctor\'s office is calling, confirm you have the right person, then say the doctor wants every patient their age up to date and their record shows the screening is due. Offer the tests your clinicians approve (usually a home stool test or a colonoscopy), book it or mail the kit during the call, and record the outcome. Leave the test name out of voicemails.',
+            'date' => '2027-01-01',
+        ],
         'blog/how-many-patients-can-one-care-coordinator-manage' => [
             'topic' => 'choosing',
             'title' => 'How many patients can one care coordinator manage?',
